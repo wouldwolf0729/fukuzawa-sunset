@@ -1,0 +1,1565 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:,">
+<title>福澤家的落日</title>
+<script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6ead8;--panel:#fffaf0;--panel2:#f3e3c8;--ink:#33241a;--muted:#8a6f57;--line:#e0c9a4;
+--main:#9c2b2e;--main-d:#701d20;--teal:#2e6f6a;--gold:#b8860b;--gold-soft:#f7e7b8;--soft:#fbeed3;
+--red:#b3261e;--green:#2e7d32;--shadow:0 2px 12px rgba(90,40,10,.16);--sticky:rgba(255,250,240,.97)}
+@media(prefers-color-scheme:dark){:root{--bg:#1d130e;--panel:#2b1d16;--panel2:#3a281c;--ink:#f5e6d3;
+--muted:#c4a582;--line:#573d2a;--main:#e57373;--main-d:#ffcdd2;--teal:#6fc3ba;--gold:#e3c15c;
+--gold-soft:#4a3a14;--soft:#3a281c;--red:#ef9a9a;--green:#81c784;--shadow:0 2px 12px rgba(0,0,0,.55);
+--sticky:rgba(43,29,22,.97)}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,summary{min-height:2.25rem;font:inherit}button{cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:12px 12px 44px}
+h1,h2,h3{font-family:"Noto Serif TC",serif;margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px;margin-top:14px}
+.card>h2{font-size:1.15rem;margin-bottom:10px}.muted{color:var(--muted)}.small{font-size:.86rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--main);
+background:var(--panel);color:var(--main-d);border-radius:12px;padding:9px 16px;font-weight:700;min-height:44px}
+.btn.primary{background:var(--main);color:#fff;border-color:var(--main)}
+@media(prefers-color-scheme:dark){.btn.primary{background:#8e2426;border-color:#8e2426}}
+.btn.teal{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn.danger{border-color:var(--red);color:var(--red);background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.big{font-size:1.05rem;padding:13px 24px;border-radius:14px}
+input[type=text]{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;
+background:var(--panel2);color:var(--ink);font-size:1.05rem;min-height:48px}
+label.fld{display:block;font-weight:700;margin:12px 0 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grow{flex:1 1 auto;min-width:0}
+.err{background:#fdecea;color:#8e1414;border:1px solid #f3b8b3;border-radius:12px;padding:11px 14px;margin-top:14px;font-weight:700}
+@media(prefers-color-scheme:dark){.err{background:#3d1a24;color:#ffcdd2;border-color:#7a3049}}
+.notice{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-top:14px;font-weight:700;line-height:1.6}
+.note{color:var(--muted);font-size:.88rem;line-height:1.65;margin:12px 0 0}
+.banner{margin-top:6px;border-radius:18px;color:#fff3e0;padding:26px 26px 22px;position:relative;overflow:hidden;
+background:linear-gradient(180deg,#241436 0%,#5b2340 42%,#9c2b2e 72%,#e07b39 100%);box-shadow:var(--shadow)}
+.banner:before{content:"";position:absolute;right:44px;bottom:-46px;width:150px;height:150px;border-radius:50%;
+background:radial-gradient(circle,#ffd98a 0%,#f4a259 55%,rgba(244,162,89,0) 72%)}
+.banner:after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;
+background:linear-gradient(180deg,transparent,rgba(20,8,16,.55))}
+.banner h1{font-size:2.5rem;letter-spacing:.18em;color:#fff;position:relative;z-index:1}
+.banner .en{letter-spacing:.34em;font-weight:900;color:#ffd98a;font-size:.8rem;margin-top:4px;position:relative;z-index:1}
+.banner p{margin:10px 0 0;line-height:1.7;color:#ffe9d6;max-width:640px;position:relative;z-index:1}
+@media(max-width:640px){.banner h1{font-size:1.9rem}.banner{padding:20px 18px 18px}.banner p{max-width:100%}}
+.home-grid,.room-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.room-grid{grid-template-columns:1.25fr .95fr}
+@media(max-width:820px){.home-grid,.room-grid{grid-template-columns:1fr}}
+.seg{display:flex;gap:7px;flex-wrap:wrap}
+.seg button{flex:1 1 0;min-width:48px;border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);
+border-radius:12px;padding:9px 5px;font-weight:700;min-height:46px}
+.seg button.on{background:var(--main);border-color:var(--main);color:#fff}
+@media(prefers-color-scheme:dark){.seg button.on{background:#8e2426;border-color:#8e2426}}
+.home-btn{width:100%;margin-top:14px;min-height:52px;font-size:1.05rem}
+.code-input{text-transform:uppercase;letter-spacing:.35em;font-weight:900;text-align:center;font-size:1.3rem}
+details.rules summary{font-weight:900;font-size:1.1rem;cursor:pointer;padding:6px 0;font-family:"Noto Serif TC",serif}
+details.rules ul{margin:8px 0 4px;padding-left:1.25em;line-height:1.75}details.rules li{margin:6px 0}
+.actionbar{position:sticky;top:0;z-index:60;background:var(--sticky);border:1px solid var(--line);
+border-radius:16px;box-shadow:var(--shadow);padding:12px 16px;margin-top:6px;backdrop-filter:blur(6px)}
+.roomline{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:.9rem;font-weight:700}
+.roomcode{font-size:1.3rem;letter-spacing:.3em;color:var(--main);font-weight:900}
+.phase{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.22rem;margin-top:4px}
+.instr{line-height:1.65;margin-top:3px}.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.countdown{font-size:1.25rem;font-weight:900;color:var(--main);text-align:center;background:var(--soft);
+border:1px dashed var(--main);border-radius:12px;padding:14px}
+.step-tag{display:inline-block;background:var(--gold-soft);color:var(--gold);border-radius:8px;
+padding:2px 9px;font-size:.82rem;font-weight:900;margin-right:8px;vertical-align:2px}
+.stepper{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:12px;padding:3px;background:var(--panel2)}
+.stepper button{width:42px;height:42px;border:none;background:transparent;font-size:1.25rem;font-weight:900;color:var(--main)}
+.stepper .n{min-width:34px;text-align:center;font-weight:900;font-size:1.1rem}
+.player{display:flex;gap:9px;align-items:center;padding:9px 10px;border:1px solid var(--line);
+border-radius:12px;margin-top:8px;background:var(--panel2);flex-wrap:wrap}
+.player.me{border-color:var(--main);box-shadow:0 0 0 1.5px var(--main) inset}
+.player .nm{font-weight:900}.player .meta{margin-left:auto;color:var(--muted);font-size:.86rem;font-weight:700}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:inset -2px -3px 5px rgba(0,0,0,.3)}
+.badge{font-size:.76rem;font-weight:900;border-radius:999px;padding:2px 9px;background:var(--soft);
+border:1px solid var(--line);color:var(--muted)}
+.badge.warn{color:var(--red);border-color:var(--red)}
+.badge.readyb{color:var(--green);border-color:var(--green)}
+.badge.turnb{background:var(--main);color:#fff;border-color:var(--main)}
+.conn{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:700;color:var(--green)}
+.conn i{width:8px;height:8px;border-radius:50%;background:var(--green);display:block}
+.event{margin-top:14px;border-radius:14px;padding:14px 16px;font-weight:700;line-height:1.7;
+background:var(--soft);border:1px solid var(--line)}
+.event.win{background:var(--gold-soft);border-color:var(--gold);font-size:1.05rem}
+.log{max-height:260px;overflow:auto;line-height:1.65;font-size:.92rem}
+.log div{padding:5px 0;border-bottom:1px dashed var(--line)}
+.log div:last-child{border-bottom:none}
+.overlay{position:fixed;inset:0;background:rgba(20,8,10,.55);z-index:100;display:flex;
+align-items:center;justify-content:center;padding:18px}
+.overlay[hidden]{display:none}
+.dialog{background:var(--panel);color:var(--ink);border-radius:18px;padding:22px;max-width:420px;width:100%;
+box-shadow:0 12px 44px rgba(0,0,0,.4)}
+.dialog h3{font-size:1.2rem;margin-bottom:8px}.dialog p{line-height:1.7;color:var(--muted)}
+.dialog .row{margin-top:16px}.dialog .btn{flex:1}
+.table-center{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.center-slot{text-align:center}
+.center-slot .cap{font-weight:900;margin-top:7px;font-size:.92rem}
+.center-slot .sub{color:var(--muted);font-size:.8rem;font-weight:700}
+.pcard{width:118px;border-radius:12px;overflow:hidden;border:2px solid #4a2c20;background:#fff8ec;color:#33241a;
+box-shadow:0 3px 10px rgba(60,25,5,.28);text-align:left;padding:0;position:relative;flex:none}
+.pcard .art{display:block;width:100%;height:86px}
+.pcard .body{padding:6px 8px 8px}
+.pcard .nm{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1rem;line-height:1.25}
+.pcard .meta2{font-size:.72rem;font-weight:700;color:#8a6f57;margin-top:1px}
+.pcard .desc{font-size:.7rem;line-height:1.45;color:#5c4633;margin-top:4px}
+.pcard .bolt{position:absolute;top:5px;left:5px;background:#f4b400;color:#4a2c00;font-size:.68rem;
+font-weight:900;border-radius:999px;padding:1px 7px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.pcard .cond{position:absolute;top:5px;right:5px;background:rgba(36,20,54,.85);color:#ffd98a;font-size:.66rem;
+font-weight:900;border-radius:999px;padding:1px 7px}
+.pcard.small{width:92px}.pcard.small .art{height:62px}.pcard.small .desc{display:none}
+.pcard.small .nm{font-size:.86rem}
+button.pcard{cursor:pointer}
+button.pcard.pickable{outline:3px solid var(--gold);outline-offset:2px}
+button.pcard.selected{outline:3px solid var(--main);outline-offset:2px;transform:translateY(-6px)}
+button.pcard:disabled{opacity:.55;cursor:not-allowed}
+.pcard.dead .art{filter:grayscale(.85) brightness(.75)}
+.pcard.dead:after{content:"被害者";position:absolute;top:38%;left:50%;transform:translate(-50%,-50%) rotate(-14deg);
+border:2.5px solid #b3261e;color:#b3261e;font-weight:900;font-size:.95rem;border-radius:6px;padding:1px 8px;
+background:rgba(255,248,236,.72);letter-spacing:.2em}
+.cardback{width:118px;height:168px;border-radius:12px;border:2px solid #2a1830;flex:none;position:relative;
+background:repeating-linear-gradient(45deg,#3a2145 0 10px,#2c1836 10px 20px);box-shadow:0 3px 10px rgba(60,25,5,.35)}
+.cardback:before{content:"福澤家";position:absolute;inset:10px;border:1.5px solid #c9a24d;border-radius:8px;
+display:flex;align-items:center;justify-content:center;color:#e8c877;font-family:"Noto Serif TC",serif;
+font-weight:900;letter-spacing:.35em;font-size:1.05rem;writing-mode:vertical-rl}
+.hand{display:flex;gap:12px;flex-wrap:wrap}
+.hand .pcard{width:132px}.hand .pcard .art{height:96px}
+@media(max-width:640px){.hand .pcard{width:calc(50% - 6px)}.pcard{width:104px}.cardback{width:104px;height:150px}}
+.zone{display:flex;gap:10px;flex-wrap:wrap;min-height:40px}
+.zone:empty:after{content:"（尚無）";color:var(--muted);font-size:.88rem;font-weight:700}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.seat{border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;background:var(--panel2)}
+.seat.me{border-color:var(--main);box-shadow:0 0 0 1.5px var(--main) inset}
+.seat.turn{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft),0 0 0 3.5px var(--gold)}
+.seat.elim{opacity:.5}
+.seat .top{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.seat .nm{font-weight:900}
+.seat .backs{display:flex;gap:3px;margin-top:8px;align-items:center}
+.miniback{width:16px;height:23px;border-radius:3px;border:1px solid #2a1830;
+background:repeating-linear-gradient(45deg,#3a2145 0 4px,#2c1836 4px 8px)}
+.hint-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:9px;margin-top:10px}
+.hint{border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--panel2);line-height:1.55;font-size:.88rem}
+.hint b{font-family:"Noto Serif TC",serif}
+.hint.out{opacity:.55}.hint.out b{text-decoration:line-through}
+.hint .st{float:right;font-size:.74rem;font-weight:900;color:var(--main)}
+.fam-grid{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.fam-grid .btn{flex:1 1 30%;min-width:118px}
+.notes{line-height:1.7;font-size:.93rem}
+.notes div{padding:5px 0;border-bottom:1px dashed var(--line)}
+.notes div:last-child{border-bottom:none}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.pop{animation:pop .45s ease}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="overlay" id="confirmOverlay" hidden>
+  <div class="dialog" role="alertdialog" aria-labelledby="confirmTitle">
+    <h3 id="confirmTitle"></h3><p id="confirmText"></p>
+    <div class="row">
+      <button type="button" class="btn" onclick="uiConfirmCancel()">取消</button>
+      <button type="button" class="btn primary" id="confirmOk" onclick="uiConfirmOk()">確定</button>
+    </div>
+  </div>
+</div>
+<script>
+"use strict";
+/* ================= 卡牌資料 ================= */
+var FAMILY=[
+ {type:"F1",num:1,name:"彌吉",gender:"M",cloth:"#5b4a8a",hair:"short",
+  desc:"所有人同時從左邊玩家隨機抽1張，你多抽1張（共2張）。"},
+ {type:"F2",num:2,name:"富士子",gender:"F",cloth:"#9c2b2e",hair:"bun",
+  desc:"除你外手中有女性卡者舉手，你選一人，他給你1張女性手牌。"},
+ {type:"F3",num:3,name:"鷹男",gender:"M",cloth:"#2e5f6f",hair:"slick",
+  desc:"從另外兩名玩家各隨機抽1張查看後歸還。"},
+ {type:"F4",num:4,name:"茄男",gender:"M",cloth:"#6a3d8f",hair:"part",
+  desc:"選一名玩家，他挑2張手牌給你，你留1張、歸還1張。"},
+ {type:"F5",num:5,name:"松子",gender:"F",cloth:"#2e6f4e",hair:"long",
+  desc:"所有人同時傳1張給右邊，左邊玩家多傳1張給你（共2張）。"},
+ {type:"F6",num:6,name:"竹男",gender:"M",cloth:"#7a5a21",hair:"short",
+  desc:"除你外手中有2張相同卡者舉手，你選一人，他把其中1張給你。"},
+ {type:"F7",num:7,name:"梅子",gender:"F",cloth:"#b35c7a",hair:"bob",
+  desc:"從一名玩家隨機抽1張加入手牌，再指定自己以外一人為下一位行動玩家。"},
+ {type:"F8",num:8,name:"千代",gender:"F",cloth:"#44557a",hair:"bun",
+  desc:"查看一名玩家1張手牌，之後可立即宣告犯人（不強制）。"}];
+var SUPPORT=[
+ {type:"S1",name:"家庭教師",gender:"F",bolt:false,cond:3,cloth:"#7a4a6e",hair:"bob",
+  desc:"手牌≤3才能打出。從一名玩家隨機抽1張，立即打出使用其能力。"},
+ {type:"S2",name:"家庭醫生",gender:"F",bolt:false,cond:0,cloth:"#cfc4ae",hair:"long",
+  desc:"下一位玩家回合必須打出2張牌（1張執行能力、另1張白打）。"},
+ {type:"S3",name:"靈能者",gender:"F",bolt:false,cond:0,cloth:"#3d2b5c",hair:"long",
+  desc:"選一名被害者，使用他的能力。"},
+ {type:"S4",name:"神父",gender:"M",bolt:false,cond:0,cloth:"#2b2b33",hair:"slick",
+  desc:"選左邊或右邊一名玩家，交換全部手牌。"},
+ {type:"S5",name:"警部",gender:"M",bolt:false,cond:2,cloth:"#31456b",hair:"cap",
+  desc:"手牌≤2才能打出。查看一名玩家全部手牌。"},
+ {type:"S6",name:"司機",gender:"M",bolt:true,cond:3,cloth:"#4a4a52",hair:"cap",
+  desc:"手牌≤3才能打出。所有人同時把全部手牌傳給右邊玩家。"},
+ {type:"S7",name:"女傭",gender:"F",bolt:true,cond:0,cloth:"#8a8f98",hair:"bun",
+  desc:"執行前一個被打出角色的能力。"},
+ {type:"S8",name:"門衛",gender:"M",bolt:true,cond:0,cloth:"#5c4a33",hair:"cap",
+  desc:"從場上已打出的非被害者牌中挑2張加入手牌。"},
+ {type:"S9",name:"會計師",gender:"M",bolt:true,cond:0,cloth:"#33513f",hair:"part",
+  desc:"除你外玩家依序報出手牌數字總和（家人用編號、配角算0）。"},
+ {type:"S10",name:"記者",gender:"F",bolt:true,cond:2,cloth:"#a85b2a",hair:"bob",
+  desc:"手牌≤2才能打出。選另一名玩家，他必須立即宣告犯人：猜對他獲勝，猜錯他淘汰且手牌全給你。"}];
+var CARD={};
+FAMILY.forEach(function(c){c.kind="family";CARD[c.type]=c;});
+SUPPORT.forEach(function(c){c.kind="support";CARD[c.type]=c;});
+var BOT_NAMES=["阿霞","老陳","小梅","阿德","玉蘭","建國","秀英","阿哲","美惠","志明"];
+var SEAT_COLORS=["#9c2b2e","#2e6f6a","#5b4a8a","#b35c1e","#2e5f8f","#7a3d6e"];
+var PEER_PREFIX="fuze-sunset-";
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));
+  var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function randOf(a){return a[Math.floor(Math.random()*a.length)];}
+function cardName(type){var c=CARD[type];
+  return c.kind==="family"?(c.num+"號・"+c.name):c.name;}
+function genderTxt(g){return g==="F"?"女":"男";}
+function supportCount(settings){
+  var n=settings.playerCount;
+  if(n===3)return 1;
+  if(n===4)return settings.supportMode==="many"?6:2;
+  if(n===5)return 6;
+  return 10;}
+function handSize(settings){
+  return (14+supportCount(settings))/settings.playerCount;}
+
+/* ================= 狀態與連線（房主主持） ================= */
+var client={mode:null,myName:"",code:"",peer:null,hostConn:null,conns:{},mySeatId:null,
+  view:null,error:"",joining:false,solo:false,
+  home:{count:4,name:"",joinName:"",code:""},
+  ui:{selUid:null,accuseOpen:false,key:""}};
+var host=null,botTimer=null,countdownTimer=null,botToken=0,eventSeq=0,confirmCb=null;
+function log(G,msg){G.log.unshift(msg);if(G.log.length>140)G.log.length=140;}
+function playerById(G,id){for(var i=0;i<G.players.length;i++)if(G.players[i].seatId===id)return G.players[i];return null;}
+function humans(G){return G.players.filter(function(p){return !p.isBot;});}
+function humanSlots(G){return G.settings.playerCount-G.settings.botCount;}
+function botLike(p){return p&&(p.isBot||!p.connected);}
+function alivePlayers(G){return G.players.filter(function(p){return !p.eliminated;});}
+function idxOf(G,seatId){for(var i=0;i<G.players.length;i++)if(G.players[i].seatId===seatId)return i;return -1;}
+/* 座位順序為順時針；左邊＝順時針下一位，右邊＝逆時針上一位 */
+function neighbor(G,seatId,dir){ /* dir:+1 左邊 / -1 右邊（存活者） */
+  var n=G.players.length,i=idxOf(G,seatId);
+  for(var k=1;k<=n;k++){var p=G.players[((i+dir*k)%n+n)%n];
+    if(!p.eliminated&&p.seatId!==seatId)return p;}
+  return null;}
+function clearPeekMem(G){G.players.forEach(function(p){p.peekMem={};});}
+function note(G,seatId,text){
+  var p=playerById(G,seatId);if(!p)return;
+  p.notes.unshift(text);if(p.notes.length>30)p.notes.length=30;}
+
+function newHostState(settings){
+  return {phase:"lobby",step:"settings",settings:settings,players:[],
+    played:[],firstVictimType:null,culpritType:null,turnIdx:0,turn:null,
+    pending:null,doctorNext:false,nextOverride:null,firstTurn:false,
+    winnerSeatId:null,culpritWin:false,lastEvent:null,countdown:null,
+    uidSeq:0,log:[]};}
+function makePlayer(seatId,name,isBot){
+  return {seatId:seatId,name:name,isBot:!!isBot,connected:!isBot,ready:!!isBot,
+    hand:[],eliminated:false,notes:[],peekMem:{}};}
+function normalizeSettings(G,s){
+  s.playerCount=clamp(Math.round(s.playerCount)||4,3,6);
+  if(G)s.playerCount=clamp(Math.max(s.playerCount,humans(G).length),3,6);
+  var maxBots=s.playerCount-1;
+  if(G)maxBots=Math.min(maxBots,s.playerCount-humans(G).length);
+  s.botCount=clamp(Math.round(s.botCount)||0,0,Math.max(0,maxBots));
+  if(s.supportMode!=="many")s.supportMode="std";
+  return s;}
+function hostCreateRoom(name,settings,solo){
+  client.mode="host";client.myName=name;client.error="";client.solo=!!solo;
+  host=newHostState(normalizeSettings(null,settings));
+  host.players.push(makePlayer("s1",name,false));
+  client.mySeatId="s1";log(host,name+" 建立了房間。");
+  if(solo){client.code="單人";startGame();}
+  else{client.view=viewFor(client.mySeatId);tryOpenPeer(0);render();}}
+function tryOpenPeer(attempt){
+  if(typeof Peer==="undefined"){client.error="連線元件載入失敗，請檢查網路後重新整理。";render();return;}
+  var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",code="";
+  for(var i=0;i<4;i++)code+=chars[Math.floor(Math.random()*chars.length)];
+  client.code=code;
+  var peer=new Peer(PEER_PREFIX+code.toLowerCase());client.peer=peer;
+  peer.on("open",function(){render();});
+  peer.on("connection",function(conn){hostOnConnection(conn);});
+  peer.on("disconnected",function(){try{peer.reconnect();}catch(e){}});
+  peer.on("error",function(err){
+    if(err&&err.type==="unavailable-id"&&attempt<6){try{peer.destroy();}catch(e){}tryOpenPeer(attempt+1);}
+    else if(client.mode==="host"){client.error="房間連線發生問題（"+(err&&err.type||"未知")+"），請重新整理後再試。";render();}
+  });}
+function hostOnConnection(conn){
+  conn.on("data",function(data){
+    if(!data||!host)return;
+    if(data.t==="join")hostHandleJoin(conn,data);
+    else if(data.t==="act"&&conn._seatId)hostHandleAction(conn._seatId,data.action||{});});
+  conn.on("close",function(){if(conn._seatId)hostHandleDisconnect(conn._seatId,conn);});
+  conn.on("error",function(){if(conn._seatId)hostHandleDisconnect(conn._seatId,conn);});}
+function hostHandleJoin(conn,data){
+  var G=host,name=String(data.name||"").trim().slice(0,12)||"玩家",existing=null;
+  G.players.forEach(function(p){if(!p.isBot&&!p.connected&&p.name===name)existing=p;});
+  if(existing){
+    existing.connected=true;conn._seatId=existing.seatId;client.conns[existing.seatId]=conn;
+    log(G,name+" 重新連線。");
+    if(G.phase==="lobby")resetReady(G);
+    botToken++;
+    broadcast();scheduleBots();return;}
+  if(G.phase!=="lobby"){conn.send({t:"reject",msg:"對局已經開始，無法加入。請等下一局或請房主中止對局。"});return;}
+  if(humans(G).length>=humanSlots(G)){conn.send({t:"reject",msg:"房間真人座位已滿（房主設定 "+humanSlots(G)+" 位真人）。"});return;}
+  var seatId="s"+(G.players.length+1)+"-"+Math.floor(Math.random()*9999);
+  var p=makePlayer(seatId,name,false);G.players.push(p);
+  conn._seatId=seatId;client.conns[seatId]=conn;
+  log(G,name+" 加入了房間。");resetReady(G);broadcast();}
+function hostHandleDisconnect(seatId,conn){
+  if(!host)return;var p=playerById(host,seatId);if(!p)return;
+  if(client.conns[seatId]&&client.conns[seatId]!==conn)return;
+  delete client.conns[seatId];
+  if(!p.connected)return;
+  p.connected=false;
+  log(host,p.name+" 斷線，由機器人暫時託管。");
+  if(host.phase==="lobby")resetReady(host);
+  broadcast();scheduleBots();}
+function viewFor(seatId){
+  var G=host,me=playerById(G,seatId);
+  var pend=null;
+  if(G.pending){
+    pend={actorSeatId:G.pending.actorSeatId,kind:G.pending.kind,prompt:G.pending.prompt,
+      options:G.pending.actorSeatId===seatId?G.pending.options:null,
+      pickUids:G.pending.actorSeatId===seatId?G.pending.pickUids:null,
+      pickPlayed:G.pending.actorSeatId===seatId?G.pending.pickPlayed:null};}
+  return {phase:G.phase,step:G.step,settings:G.settings,
+    players:G.players.map(function(p,i){return {seatId:p.seatId,name:p.name,isBot:p.isBot,
+      connected:p.connected,ready:p.ready,color:SEAT_COLORS[i%SEAT_COLORS.length],
+      handCount:p.hand.length,eliminated:p.eliminated};}),
+    myHand:me?me.hand.map(function(c){return {uid:c.uid,type:c.type};}):[],
+    myNotes:me?me.notes.slice():[],
+    played:G.played.map(function(e){return {uid:e.uid,type:e.type,bySeatId:e.bySeatId,victim:e.victim};}),
+    firstVictimType:G.firstVictimType,
+    culpritType:G.phase==="over"?G.culpritType:null,
+    turnSeatId:(G.phase==="play"&&G.turn)?G.turn.seatId:null,
+    turnInfo:G.turn?{forcedUid:G.turn.forcedUid,double:G.turn.double,
+      playCount:G.turn.playCount}:null,
+    pending:pend,lastEvent:G.lastEvent,
+    winnerSeatId:G.winnerSeatId,culpritWin:G.culpritWin,
+    countdown:G.countdown,log:G.log,mySeatId:seatId};}
+function broadcast(){
+  if(!host)return;
+  client.view=viewFor(client.mySeatId);
+  Object.keys(client.conns).forEach(function(seatId){
+    try{client.conns[seatId].send({t:"state",view:viewFor(seatId)});}catch(e){}});
+  render();}
+function cancelCountdown(){
+  if(countdownTimer){clearInterval(countdownTimer);countdownTimer=null;}
+  if(host)host.countdown=null;}
+function resetReady(G){G.players.forEach(function(p){if(!p.isBot)p.ready=false;});cancelCountdown();}
+function maybeCountdown(){
+  var G=host;if(!G||G.phase!=="lobby"||G.step!=="ready")return;
+  var hs=humans(G);
+  var ok=hs.length>=humanSlots(G)&&hs.every(function(p){return p.ready&&p.connected;});
+  if(ok&&!countdownTimer){
+    G.countdown=3;broadcast();
+    countdownTimer=setInterval(function(){
+      if(!host||host.phase!=="lobby"){cancelCountdown();return;}
+      host.countdown--;
+      if(host.countdown<=0){cancelCountdown();startGame();}
+      else broadcast();},1000);}
+  else if(!ok&&countdownTimer){cancelCountdown();broadcast();}}
+
+/* ================= 開局設置 ================= */
+function startGame(){
+  var G=host;cancelCountdown();botToken++;
+  G.players=G.players.filter(function(p){return !p.isBot;});
+  var usedNames={};G.players.forEach(function(p){usedNames[p.name]=true;});
+  var names=BOT_NAMES.filter(function(n){return !usedNames[n];});
+  for(var i=0;i<G.settings.botCount;i++)
+    G.players.push(makePlayer("bot"+(i+1),names[i%BOT_NAMES.length]||("機器人"+(i+1)),true));
+  shuffle(G.players);
+  G.players.forEach(function(p){
+    p.hand=[];p.eliminated=false;p.notes=[];p.peekMem={};p.ready=true;});
+  G.played=[];G.pending=null;G.doctorNext=false;G.nextOverride=null;
+  G.winnerSeatId=null;G.culpritWin=false;G.uidSeq=0;
+  function mk(type){return {uid:++G.uidSeq,type:type};}
+  /* 家人各1張洗牌：抽1攤開第一被害者、抽1蓋著犯人 */
+  var singles=shuffle(FAMILY.map(function(c){return c.type;}));
+  G.firstVictimType=singles[0];
+  G.culpritType=singles[1];
+  G.played.push({uid:++G.uidSeq,type:G.firstVictimType,bySeatId:null,victim:true,prevType:null});
+  /* 剩14張家人＋配角洗牌發完 */
+  var deck=[];
+  FAMILY.forEach(function(c){deck.push(mk(c.type));});
+  singles.slice(2).forEach(function(t){deck.push(mk(t));});
+  var sup=shuffle(SUPPORT.map(function(c){return c.type;}))
+    .slice(0,supportCount(G.settings));
+  sup.forEach(function(t){deck.push(mk(t));});
+  shuffle(deck);
+  var hs=handSize(G.settings);
+  G.players.forEach(function(p){p.hand=deck.splice(0,hs);});
+  /* 起始玩家＝持有與第一被害者相同家人卡者 */
+  var starter=null,forcedUid=null;
+  G.players.forEach(function(p){p.hand.forEach(function(c){
+    if(c.type===G.firstVictimType){starter=p;forcedUid=c.uid;}});});
+  G.phase="play";G.firstTurn=true;
+  var fv=CARD[G.firstVictimType];
+  G.lastEvent={id:++eventSeq,kind:"start",
+    text:"家族密會隔天，宅邸裡發現了第一位被害者："+cardName(G.firstVictimType)+"（"+genderTxt(fv.gender)+"）。"+
+      "犯人卡已蓋在桌中央。持有另一張「"+fv.name+"」的 "+starter.name+" 必須先打出該卡執行效果，之後順時針輪流。"+
+      "本局 "+G.players.length+" 人、每人 "+hs+" 張手牌、配角 "+sup.length+" 張。"};
+  log(G,"對局開始，第一位被害者是 "+cardName(G.firstVictimType)+"，由 "+starter.name+" 先打出相同家人卡。");
+  startTurn(idxOf(G,starter.seatId),forcedUid);
+  broadcast();scheduleBots();}
+function startTurn(idx,forcedUid){
+  var G=host,p=G.players[idx];
+  G.turnIdx=idx;
+  G.turn={seatId:p.seatId,forcedUid:forcedUid||null,
+    double:!!G.doctorNext,playCount:0};
+  G.doctorNext=false;
+  if(G.turn.double)log(G,"家庭醫生的指示："+p.name+" 本回合必須打出2張牌。");}
+function backToLobby(){
+  var G=host;if(!G)return;
+  botToken++;cancelCountdown();
+  G.players=G.players.filter(function(p){return !p.isBot;});
+  G.phase="lobby";G.step="settings";G.played=[];G.pending=null;G.turn=null;
+  G.firstVictimType=null;G.culpritType=null;G.winnerSeatId=null;G.culpritWin=false;
+  G.lastEvent=null;G.doctorNext=false;G.nextOverride=null;
+  G.players.forEach(function(p){p.hand=[];p.eliminated=false;p.notes=[];p.peekMem={};});
+  normalizeSettings(G,G.settings);
+  resetReady(G);
+  log(G,"回到準備室。");broadcast();}
+
+/* ================= 提問（等待某玩家選擇） ================= */
+function ask(seatId,kind,prompt,opts,cb){
+  var G=host;
+  G.pending={actorSeatId:seatId,kind:kind,prompt:prompt,
+    options:opts.options||null,pickUids:opts.pickUids||null,
+    pickPlayed:opts.pickPlayed||null,botPick:opts.botPick||null,cb:cb};
+  broadcast();scheduleBots();}
+function askChoice(seatId,prompt,options,cb,botPick){
+  ask(seatId,"choice",prompt,{options:options,botPick:botPick},cb);}
+function askHandPick(seatId,prompt,pickUids,cb,botPick){
+  ask(seatId,"hand",prompt,{pickUids:pickUids,botPick:botPick},cb);}
+function askPlayedPick(seatId,prompt,pickPlayed,cb,botPick){
+  ask(seatId,"played",prompt,{pickPlayed:pickPlayed,botPick:botPick},cb);}
+function playerOptions(G,list){
+  return list.map(function(p){return {v:p.seatId,label:p.name+"（手牌 "+p.hand.length+" 張）"};});}
+function familyOptions(){
+  return FAMILY.map(function(c){return {v:c.type,label:cardName(c.type)+"（"+genderTxt(c.gender)+"）"};});}
+
+/* ================= 打牌與被害者判定 ================= */
+function playable(G,p,card){
+  var c=CARD[card.type];
+  if(c.cond&&p.hand.length>c.cond)return false;
+  return true;}
+function refreshVictims(G){
+  var counts={};
+  G.played.forEach(function(e){counts[e.type]=(counts[e.type]||0)+1;});
+  G.played.forEach(function(e){
+    var c=CARD[e.type];
+    if(c.kind==="family")e.victim=counts[e.type]>=2;
+    else e.victim=!!c.bolt;});}
+function playCard(seatId,uid,opts,done){
+  var G=host,p=playerById(G,seatId);
+  var i=-1;for(var k=0;k<p.hand.length;k++)if(p.hand[k].uid===uid)i=k;
+  if(i<0){done();return;}
+  var card=p.hand.splice(i,1)[0];
+  var prev=G.played.length?G.played[G.played.length-1]:null;
+  var entry={uid:card.uid,type:card.type,bySeatId:seatId,victim:false,
+    prevType:prev?prev.type:null};
+  G.played.push(entry);
+  refreshVictims(G);
+  var c=CARD[card.type];
+  var msg=p.name+" 打出了「"+cardName(card.type)+"」";
+  if(opts&&opts.blank)msg+="（白打，不執行能力）";
+  if(entry.victim)msg+="，成為被害者";
+  log(G,msg+"。");
+  if(c.kind==="family"&&entry.victim)
+    log(G,cardName(card.type)+" 兩張都已打出，確定不是犯人。");
+  broadcast();
+  if(opts&&opts.blank){done();return;}
+  executeAbility(card.type,seatId,{depth:0,prevType:entry.prevType},done);}
+function removeFromPeekMem(G,uid){
+  G.players.forEach(function(p){
+    Object.keys(p.peekMem).forEach(function(sid){
+      p.peekMem[sid]=p.peekMem[sid].filter(function(u){return u!==uid;});});});}
+function takeRandom(p){
+  if(!p.hand.length)return null;
+  var i=Math.floor(Math.random()*p.hand.length);
+  return p.hand.splice(i,1)[0];}
+function eliminate(G,p,reason){
+  if(p.eliminated)return;
+  p.eliminated=true;
+  log(G,p.name+" 被淘汰（"+reason+"）。");}
+function finishGame(winnerSeatId){
+  var G=host;G.phase="over";G.pending=null;botToken++;
+  G.winnerSeatId=winnerSeatId||null;
+  G.culpritWin=!winnerSeatId;
+  var cul=CARD[G.culpritType];
+  if(winnerSeatId){
+    var w=playerById(G,winnerSeatId);
+    G.lastEvent={id:++eventSeq,kind:"win",
+      text:w.name+" 宣告犯人是「"+cardName(G.culpritType)+"」，猜對了！"+w.name+" 獲勝，福澤家的落日終於真相大白。"};
+    log(G,w.name+" 猜中犯人 "+cardName(G.culpritType)+"，獲勝！");
+  }else{
+    G.lastEvent={id:++eventSeq,kind:"win",
+      text:"所有偵探都被淘汰，犯人「"+cardName(G.culpritType)+"」（"+genderTxt(cul.gender)+"）逍遙法外，犯人獲勝！"};
+    log(G,"全員淘汰，犯人 "+cardName(G.culpritType)+" 獲勝。");
+  }
+  broadcast();}
+function resolveAccuse(seatId,famType,handToSeatId){
+  var G=host,p=playerById(G,seatId);
+  log(G,p.name+" 宣告犯人是「"+cardName(famType)+"」！");
+  if(famType===G.culpritType){finishGame(seatId);return "win";}
+  note(G,seatId,"你私下查看了犯人卡：犯人是「"+cardName(G.culpritType)+"」（你已淘汰）。");
+  var target=handToSeatId?playerById(G,handToSeatId):neighbor(G,seatId,-1);
+  eliminate(G,p,"宣告錯誤");
+  if(target&&!target.eliminated&&p.hand.length){
+    target.hand=target.hand.concat(p.hand);
+    log(G,p.name+" 猜錯了，全部手牌交給 "+target.name+"。");
+  }else log(G,p.name+" 猜錯了。");
+  p.hand=[];
+  clearPeekMem(G);
+  broadcast();
+  return "wrong";}
+
+/* ================= 卡牌能力 ================= */
+function othersAlive(G,seatId){
+  return alivePlayers(G).filter(function(p){return p.seatId!==seatId;});}
+function peekCard(G,viewerSeatId,owner,card){
+  note(G,viewerSeatId,"你查看了 "+owner.name+" 的一張手牌：「"+cardName(card.type)+"」"+
+    "（"+genderTxt(CARD[card.type].gender)+"）。");
+  var v=playerById(G,viewerSeatId);
+  if(!v.peekMem[owner.seatId])v.peekMem[owner.seatId]=[];
+  if(v.peekMem[owner.seatId].indexOf(card.uid)<0)
+    v.peekMem[owner.seatId].push(card.uid);}
+function executeAbility(type,actorId,ctx,done){
+  var G=host,actor=playerById(G,actorId);
+  if(!actor||G.phase!=="play"||ctx.depth>8){done();return;}
+  var others=othersAlive(G,actorId);
+  switch(type){
+  case "F1": { /* 彌吉：全員從左邊抽1，你抽2 */
+    var alive=alivePlayers(G),gifts={};
+    alive.forEach(function(p){
+      var right=neighbor(G,p.seatId,-1);
+      if(!right)return;
+      var amount=(right.seatId===actorId)?2:1;
+      gifts[p.seatId]={to:right.seatId,cards:[]};
+      for(var k=0;k<amount;k++){var c=takeRandom(p);if(c)gifts[p.seatId].cards.push(c);}
+    });
+    Object.keys(gifts).forEach(function(sid){
+      var to=playerById(G,gifts[sid].to);
+      to.hand=to.hand.concat(gifts[sid].cards);});
+    clearPeekMem(G);
+    log(G,"所有人同時從左邊玩家隨機抽牌，"+actor.name+" 多抽1張。");
+    broadcast();done();break;}
+  case "F2": { /* 富士子：女性卡舉手 */
+    var raised=others.filter(function(p){
+      return p.hand.some(function(c){return CARD[c.type].gender==="F";});});
+    log(G,"富士子詢問女性卡："+(raised.length?
+      raised.map(function(p){return p.name;}).join("、")+" 舉手。":"沒有人舉手。"));
+    broadcast();
+    if(!raised.length){done();break;}
+    askChoice(actorId,"選一名舉手的玩家，他要給你1張女性手牌。",
+      playerOptions(G,raised),function(sid){
+        var giver=playerById(G,sid);
+        var females=giver.hand.filter(function(c){return CARD[c.type].gender==="F";});
+        if(!females.length){done();return;}
+        askHandPick(sid,"富士子的效果：挑1張女性手牌給 "+actor.name+"。",
+          females.map(function(c){return c.uid;}),function(uid){
+            var i=giver.hand.findIndex(function(c){return c.uid===uid;});
+            if(i>=0){actor.hand.push(giver.hand.splice(i,1)[0]);
+              log(G,giver.name+" 給了 "+actor.name+" 1張女性手牌。");}
+            clearPeekMem(G);broadcast();done();
+          },function(){return randOf(females).uid;});
+      },function(){return randOf(raised).seatId;});
+    break;}
+  case "F3": { /* 鷹男：看另外兩人各1張 */
+    var targets=others.filter(function(p){return p.hand.length;});
+    if(!targets.length){done();break;}
+    var pick1=function(list,chosen){
+      if(chosen.length>=2||!list.length){
+        chosen.forEach(function(sid){
+          var owner=playerById(G,sid);
+          if(owner.hand.length){
+            var c=randOf(owner.hand);
+            peekCard(G,actorId,owner,c);}});
+        log(G,actor.name+" 私下查看了 "+
+          chosen.map(function(sid){return playerById(G,sid).name;}).join("、")+
+          " 各1張手牌後歸還。");
+        broadcast();done();return;}
+      askChoice(actorId,"鷹男的效果：選第 "+(chosen.length+1)+" 名要查看手牌的玩家（共2名）。",
+        playerOptions(G,list),function(sid){
+          pick1(list.filter(function(p){return p.seatId!==sid;}),chosen.concat([sid]));
+        },function(){return randOf(list).seatId;});
+    };
+    pick1(targets,[]);
+    break;}
+  case "F4": { /* 茄男：對方挑2給你，留1還1 */
+    var ts=others.filter(function(p){return p.hand.length;});
+    if(!ts.length){done();break;}
+    askChoice(actorId,"茄男的效果：選一名玩家，他挑2張手牌給你。",
+      playerOptions(G,ts),function(sid){
+        var giver=playerById(G,sid);
+        var picks=[];
+        var step=function(){
+          var remain=giver.hand.filter(function(c){return picks.indexOf(c.uid)<0;});
+          if(picks.length>=2||!remain.length){
+            var given=picks.map(function(uid){
+              var i=giver.hand.findIndex(function(c){return c.uid===uid;});
+              return giver.hand.splice(i,1)[0];});
+            actor.hand=actor.hand.concat(given);
+            log(G,giver.name+" 挑了 "+given.length+" 張手牌給 "+actor.name+"。");
+            broadcast();
+            if(given.length<2){clearPeekMem(G);broadcast();done();return;}
+            askHandPick(actorId,"挑1張歸還給 "+giver.name+"（另一張留下）。",
+              given.map(function(c){return c.uid;}),function(uid){
+                var i=actor.hand.findIndex(function(c){return c.uid===uid;});
+                if(i>=0)giver.hand.push(actor.hand.splice(i,1)[0]);
+                log(G,actor.name+" 留下1張、歸還1張給 "+giver.name+"。");
+                clearPeekMem(G);broadcast();done();
+              },function(){return botGiveUid(actor,given);});
+            return;}
+          askHandPick(sid,"茄男的效果：挑第 "+(picks.length+1)+" 張手牌給 "+actor.name+"（共2張）。",
+            remain.map(function(c){return c.uid;}),function(uid){
+              picks.push(uid);step();
+            },function(){return botGiveUid(giver,remain);});
+        };
+        step();
+      },function(){return randOf(ts).seatId;});
+    break;}
+  case "F5": { /* 松子：全員傳1給右邊，左邊多傳1給你 */
+    var alive5=alivePlayers(G),picks5={},order=alive5.slice();
+    var leftOfActor=neighbor(G,actorId,1);
+    var step5=function(){
+      var next=null;
+      for(var k=0;k<order.length;k++){
+        var p=order[k],need=(leftOfActor&&p.seatId===leftOfActor.seatId)?2:1;
+        var have=(picks5[p.seatId]||[]).length;
+        if(have<Math.min(need,p.hand.length)){next={p:p,need:need,have:have};break;}}
+      if(!next){
+        var moves=[];
+        Object.keys(picks5).forEach(function(sid){
+          var from=playerById(G,sid),right=neighbor(G,sid,-1);
+          if(!right)return;
+          picks5[sid].forEach(function(uid){
+            var i=from.hand.findIndex(function(c){return c.uid===uid;});
+            if(i>=0)moves.push({to:right,card:from.hand.splice(i,1)[0]});});});
+        moves.forEach(function(m){m.to.hand.push(m.card);});
+        clearPeekMem(G);
+        log(G,"所有人同時傳牌給右邊玩家，"+actor.name+" 從左邊收到2張。");
+        broadcast();done();return;}
+      var remain=next.p.hand.filter(function(c){
+        return (picks5[next.p.seatId]||[]).indexOf(c.uid)<0;});
+      askHandPick(next.p.seatId,
+        "松子的效果：挑1張手牌傳給右邊玩家"+(next.need===2?"（你要傳2張給 "+actor.name+"，這是第 "+(next.have+1)+" 張）":"")+"。",
+        remain.map(function(c){return c.uid;}),function(uid){
+          if(!picks5[next.p.seatId])picks5[next.p.seatId]=[];
+          picks5[next.p.seatId].push(uid);step5();
+        },function(){return botGiveUid(next.p,remain);});
+    };
+    step5();
+    break;}
+  case "F6": { /* 竹男：相同卡舉手 */
+    var raised6=others.filter(function(p){
+      var seen={};
+      return p.hand.some(function(c){
+        if(seen[c.type])return true;seen[c.type]=true;return false;});});
+    log(G,"竹男詢問相同卡："+(raised6.length?
+      raised6.map(function(p){return p.name;}).join("、")+" 舉手。":"沒有人舉手。"));
+    broadcast();
+    if(!raised6.length){done();break;}
+    askChoice(actorId,"選一名舉手的玩家，他把相同卡的其中1張給你。",
+      playerOptions(G,raised6),function(sid){
+        var giver=playerById(G,sid),seen={},pairUids=[];
+        giver.hand.forEach(function(c){
+          if(seen[c.type]){pairUids.push(seen[c.type]);pairUids.push(c.uid);}
+          else seen[c.type]=c.uid;});
+        if(!pairUids.length){done();return;}
+        askHandPick(sid,"竹男的效果：挑1張相同卡給 "+actor.name+"。",
+          pairUids,function(uid){
+            var i=giver.hand.findIndex(function(c){return c.uid===uid;});
+            if(i>=0){actor.hand.push(giver.hand.splice(i,1)[0]);
+              log(G,giver.name+" 把1張相同卡給了 "+actor.name+"。");}
+            clearPeekMem(G);broadcast();done();
+          },function(){return randOf(pairUids);});
+      },function(){return randOf(raised6).seatId;});
+    break;}
+  case "F7": { /* 梅子：抽1＋指定下一位 */
+    var ts7=others.filter(function(p){return p.hand.length;});
+    var chooseNext=function(){
+      var cands=othersAlive(G,actorId);
+      if(!cands.length){done();return;}
+      askChoice(actorId,"梅子的效果：指定下一位行動玩家（自己以外）。",
+        playerOptions(G,cands),function(sid){
+          G.nextOverride=sid;
+          log(G,actor.name+" 指定 "+playerById(G,sid).name+" 為下一位行動玩家。");
+          broadcast();done();
+        },function(){return randOf(cands).seatId;});};
+    if(!ts7.length){chooseNext();break;}
+    askChoice(actorId,"梅子的效果：選一名玩家，隨機抽他1張手牌。",
+      playerOptions(G,ts7),function(sid){
+        var from=playerById(G,sid),c=takeRandom(from);
+        if(c){actor.hand.push(c);
+          log(G,actor.name+" 從 "+from.name+" 隨機抽了1張手牌。");}
+        clearPeekMem(G);broadcast();chooseNext();
+      },function(){return randOf(ts7).seatId;});
+    break;}
+  case "F8": { /* 千代：看1張，可立即宣告 */
+    var ts8=others.filter(function(p){return p.hand.length;});
+    var maybeAccuse=function(){
+      askChoice(actorId,"千代的效果：要立即宣告犯人嗎？猜對獲勝、猜錯淘汰。",
+        [{v:"yes",label:"立即宣告犯人"},{v:"no",label:"不宣告"}],
+        function(v){
+          if(v!=="yes"){done();return;}
+          askChoice(actorId,"宣告犯人：選一名家人。",
+            familyOptions(),function(fam){
+              resolveAccuse(actorId,fam,null);done();
+            },function(){return botAccuseType(actor);});
+        },function(){return botCandidates(actor).length<=1?"yes":"no";});};
+    if(!ts8.length){maybeAccuse();break;}
+    askChoice(actorId,"千代的效果：選一名玩家，查看他1張手牌。",
+      playerOptions(G,ts8),function(sid){
+        var owner=playerById(G,sid);
+        if(owner.hand.length)peekCard(G,actorId,owner,randOf(owner.hand));
+        log(G,actor.name+" 私下查看了 "+owner.name+" 1張手牌。");
+        broadcast();maybeAccuse();
+      },function(){return randOf(ts8).seatId;});
+    break;}
+  case "S1": { /* 家庭教師：抽1立即打出 */
+    var ts1=others.filter(function(p){return p.hand.length;});
+    if(!ts1.length){done();break;}
+    askChoice(actorId,"家庭教師的效果：選一名玩家，隨機抽他1張立即打出。",
+      playerOptions(G,ts1),function(sid){
+        var from=playerById(G,sid),c=takeRandom(from);
+        if(!c){done();return;}
+        actor.hand.push(c);
+        log(G,actor.name+" 從 "+from.name+" 隨機抽1張並立即打出。");
+        clearPeekMem(G);broadcast();
+        playCard(actorId,c.uid,{},done);
+      },function(){return randOf(ts1).seatId;});
+    break;}
+  case "S2": /* 家庭醫生 */
+    G.doctorNext=true;
+    log(G,"家庭醫生指示：下一位玩家回合必須打出2張牌。");
+    broadcast();done();break;
+  case "S3": { /* 靈能者：選被害者用能力 */
+    var seenT={},victims=[];
+    G.played.forEach(function(e){
+      if(e.victim&&!seenT[e.type]){seenT[e.type]=true;victims.push(e.type);}});
+    if(!victims.length){done();break;}
+    askChoice(actorId,"靈能者的效果：選一名被害者，使用他的能力。",
+      victims.map(function(t){return {v:t,label:cardName(t)};}),
+      function(t){
+        log(G,actor.name+" 借用被害者「"+cardName(t)+"」的能力。");
+        broadcast();
+        executeAbility(t,actorId,{depth:ctx.depth+1,prevType:ctx.prevType},done);
+      },function(){return botVictimPick(victims);});
+    break;}
+  case "S4": { /* 神父：與左或右交換全部手牌 */
+    var left=neighbor(G,actorId,1),right=neighbor(G,actorId,-1),opts=[];
+    if(left)opts.push({v:left.seatId,label:"左邊的 "+left.name+"（手牌 "+left.hand.length+" 張）"});
+    if(right&&(!left||right.seatId!==left.seatId))
+      opts.push({v:right.seatId,label:"右邊的 "+right.name+"（手牌 "+right.hand.length+" 張）"});
+    if(!opts.length){done();break;}
+    askChoice(actorId,"神父的效果：選左邊或右邊玩家，交換全部手牌。",
+      opts,function(sid){
+        var other=playerById(G,sid),tmp=actor.hand;
+        actor.hand=other.hand;other.hand=tmp;
+        clearPeekMem(G);
+        log(G,actor.name+" 與 "+other.name+" 交換了全部手牌。");
+        broadcast();done();
+      },function(){return randOf(opts).v;});
+    break;}
+  case "S5": { /* 警部：看全部手牌 */
+    var ts5=others.filter(function(p){return p.hand.length;});
+    if(!ts5.length){done();break;}
+    askChoice(actorId,"警部的效果：選一名玩家，查看他全部手牌。",
+      playerOptions(G,ts5),function(sid){
+        var owner=playerById(G,sid);
+        note(G,actorId,"你查看了 "+owner.name+" 的全部手牌："+
+          owner.hand.map(function(c){return "「"+cardName(c.type)+"」";}).join("、")+"。");
+        actor.peekMem[owner.seatId]=owner.hand.map(function(c){return c.uid;});
+        log(G,actor.name+" 私下查看了 "+owner.name+" 的全部手牌。");
+        broadcast();done();
+      },function(){return randOf(ts5).seatId;});
+    break;}
+  case "S6": { /* 司機：全員全部手牌傳右邊 */
+    var alive6=alivePlayers(G),hands={};
+    alive6.forEach(function(p){hands[p.seatId]=p.hand;p.hand=[];});
+    alive6.forEach(function(p){
+      var right=neighbor(G,p.seatId,-1);
+      if(right)right.hand=hands[p.seatId];
+      else p.hand=hands[p.seatId];});
+    clearPeekMem(G);
+    log(G,"司機發車：所有人同時把全部手牌傳給右邊玩家。");
+    broadcast();done();break;}
+  case "S7": { /* 女傭：執行前一個被打出角色的能力 */
+    var prevType=ctx.prevType;
+    if(!prevType||prevType==="S7"){
+      log(G,"女傭前面沒有可執行的能力。");broadcast();done();break;}
+    log(G,actor.name+" 執行前一位「"+cardName(prevType)+"」的能力。");
+    broadcast();
+    executeAbility(prevType,actorId,{depth:ctx.depth+1,prevType:ctx.prevType},done);
+    break;}
+  case "S8": { /* 門衛：挑2張非被害者加入手牌 */
+    var pool=G.played.filter(function(e){return !e.victim;});
+    var take8=function(left){
+      var cur=G.played.filter(function(e){return !e.victim;});
+      if(left<=0||!cur.length){refreshVictims(G);broadcast();done();return;}
+      askPlayedPick(actorId,"門衛的效果：從場上非被害者牌挑1張加入手牌（還可挑 "+left+" 張）。",
+        cur.map(function(e){return e.uid;}),function(uid){
+          var i=G.played.findIndex(function(e){return e.uid===uid;});
+          if(i>=0){var e=G.played.splice(i,1)[0];
+            actor.hand.push({uid:e.uid,type:e.type});
+            log(G,actor.name+" 從場上拿回「"+cardName(e.type)+"」加入手牌。");}
+          refreshVictims(G);broadcast();take8(left-1);
+        },function(){
+          var fam=cur.filter(function(e){return CARD[e.type].kind==="family";});
+          return (fam.length?randOf(fam):randOf(cur)).uid;});
+    };
+    take8(2);
+    break;}
+  case "S9": { /* 會計師：報數字總和 */
+    var parts=others.map(function(p){
+      var sum=p.hand.reduce(function(s,c){
+        return s+(CARD[c.type].kind==="family"?CARD[c.type].num:0);},0);
+      return p.name+"："+sum;});
+    log(G,"會計師查帳（手牌數字總和）— "+parts.join("、")+"。");
+    note(G,actorId,"會計師查帳結果 — "+parts.join("、")+"。");
+    broadcast();done();break;}
+  case "S10": { /* 記者：指定一人立即宣告 */
+    if(!others.length){done();break;}
+    askChoice(actorId,"記者的效果：選另一名玩家，他必須立即宣告犯人。",
+      playerOptions(G,others),function(sid){
+        var target=playerById(G,sid);
+        log(G,actor.name+" 逼問 "+target.name+" 立即宣告犯人！");
+        broadcast();
+        askChoice(sid,"記者逼問：你必須立即宣告犯人，猜對獲勝、猜錯淘汰且手牌全給 "+actor.name+"。",
+          familyOptions(),function(fam){
+            resolveAccuse(sid,fam,actorId);done();
+          },function(){return botAccuseType(target);});
+      },function(){return randOf(others).seatId;});
+    break;}
+  default: done();
+  }
+}
+
+/* ================= 回合流程 ================= */
+function endAction(){
+  var G=host;
+  if(!G||G.phase!=="play")return;
+  /* 行動結束後手牌0者淘汰 */
+  alivePlayers(G).forEach(function(p){
+    if(p.hand.length===0)eliminate(G,p,"手牌為0");});
+  if(!alivePlayers(G).length){finishGame(null);return;}
+  var curIdx=G.turnIdx,nextIdx=null;
+  if(G.nextOverride){
+    var oi=idxOf(G,G.nextOverride);
+    G.nextOverride=null;
+    if(oi>=0&&!G.players[oi].eliminated)nextIdx=oi;
+    else if(oi>=0)curIdx=oi;
+  }
+  if(nextIdx===null){
+    var n=G.players.length;
+    for(var k=1;k<=n;k++){
+      var cand=G.players[(curIdx+k)%n];
+      if(!cand.eliminated){nextIdx=(curIdx+k)%n;break;}}
+  }
+  G.firstTurn=false;
+  startTurn(nextIdx,null);
+  broadcast();scheduleBots();}
+function doExchange(actorId,done){
+  var G=host,actor=playerById(G,actorId),right=neighbor(G,actorId,-1);
+  if(!right||!actor.hand.length||!right.hand.length){done();return;}
+  askHandPick(actorId,"情報交換：挑1張手牌與右邊的 "+right.name+" 交換（雙方同時選，互不知道對方挑哪張）。",
+    actor.hand.map(function(c){return c.uid;}),function(uidA){
+      askHandPick(right.seatId,"情報交換："+actor.name+" 要與你交換手牌，挑1張給他。",
+        right.hand.map(function(c){return c.uid;}),function(uidB){
+          var ia=actor.hand.findIndex(function(c){return c.uid===uidA;});
+          var ib=right.hand.findIndex(function(c){return c.uid===uidB;});
+          if(ia>=0&&ib>=0){
+            var ca=actor.hand.splice(ia,1)[0],cb=right.hand.splice(ib,1)[0];
+            actor.hand.push(cb);right.hand.push(ca);}
+          clearPeekMem(G);
+          log(G,actor.name+" 與右邊的 "+right.name+" 交換了1張手牌。");
+          broadcast();done();
+        },function(){return botGiveUid(right,right.hand);});
+    },function(){return botGiveUid(actor,actor.hand);});}
+function hostHandleAction(seatId,action){
+  var G=host;if(!G||!action||!action.type)return;
+  var me=playerById(G,seatId);if(!me)return;
+  var isHost=(seatId===client.mySeatId);
+  switch(action.type){
+    case "settings":
+      if(!isHost||G.phase!=="lobby")return;
+      normalizeSettings(G,Object.assign({},G.settings,action.settings||{}));
+      resetReady(G);broadcast();break;
+    case "toReady":
+      if(!isHost||G.phase!=="lobby")return;
+      G.step="ready";resetReady(G);broadcast();maybeCountdown();break;
+    case "toSettings":
+      if(!isHost||G.phase!=="lobby")return;
+      G.step="settings";resetReady(G);broadcast();break;
+    case "ready":
+      if(G.phase!=="lobby"||G.step!=="ready"||me.isBot)return;
+      me.ready=!!action.ready;
+      if(!me.ready)cancelCountdown();
+      broadcast();maybeCountdown();break;
+    case "abort":
+      if(!isHost)return;
+      backToLobby();break;
+    case "prompt": {
+      if(G.phase!=="play"||!G.pending||G.pending.actorSeatId!==seatId)return;
+      var pend=G.pending;
+      var v=action.value;
+      if(pend.options&&!pend.options.some(function(o){return String(o.v)===String(v);}))return;
+      if(pend.pickUids&&pend.pickUids.indexOf(v)<0)return;
+      if(pend.pickPlayed&&pend.pickPlayed.indexOf(v)<0)return;
+      G.pending=null;
+      pend.cb(v);
+      break;}
+    case "exchange": {
+      if(G.phase!=="play"||G.pending||!G.turn||G.turn.seatId!==seatId)return;
+      if(G.turn.forcedUid||G.turn.double)return;
+      if(me.eliminated||!me.hand.length)return;
+      doExchange(seatId,endAction);
+      break;}
+    case "play": {
+      if(G.phase!=="play"||G.pending||!G.turn||G.turn.seatId!==seatId)return;
+      if(me.eliminated)return;
+      var card=null;
+      me.hand.forEach(function(c){if(c.uid===action.uid)card=c;});
+      if(!card)return;
+      if(G.turn.forcedUid&&action.uid!==G.turn.forcedUid)return;
+      var blank=G.turn.double&&G.turn.playCount>=1;
+      var anyPlayable=me.hand.some(function(c){return playable(G,me,c);});
+      if(!G.turn.forcedUid&&!playable(G,me,card)&&!blank&&
+         !(G.turn.double&&!anyPlayable))return;
+      if(G.turn.double&&!anyPlayable&&G.turn.playCount===0)blank=true;
+      G.turn.playCount++;
+      playCard(seatId,action.uid,{blank:blank},function(){
+        if(G.phase!=="play")return;
+        if(G.turn.double&&G.turn.playCount<2&&!me.eliminated&&me.hand.length){
+          broadcast();scheduleBots();return;}
+        endAction();});
+      break;}
+    case "accuse": {
+      if(G.phase!=="play"||G.pending||!G.turn||G.turn.seatId!==seatId)return;
+      if(G.turn.forcedUid||G.turn.double||me.eliminated)return;
+      if(!CARD[action.family]||CARD[action.family].kind!=="family")return;
+      resolveAccuse(seatId,action.family,null);
+      if(G.phase==="play")endAction();
+      break;}
+  }}
+
+/* ================= 機器人 ================= */
+function botCandidates(p){
+  var G=host,accounted={};
+  G.played.forEach(function(e){accounted[e.type]=(accounted[e.type]||0)+1;});
+  p.hand.forEach(function(c){accounted[c.type]=(accounted[c.type]||0)+1;});
+  Object.keys(p.peekMem).forEach(function(sid){
+    var owner=playerById(G,sid);if(!owner)return;
+    p.peekMem[sid].forEach(function(uid){
+      var c=null;owner.hand.forEach(function(h){if(h.uid===uid)c=h;});
+      if(c)accounted[c.type]=(accounted[c.type]||0)+1;});});
+  return FAMILY.filter(function(f){
+    return f.type!==G.firstVictimType&&(accounted[f.type]||0)<2;
+  }).map(function(f){return f.type;});}
+function botAccuseType(p){
+  var cands=botCandidates(p);
+  if(!cands.length)cands=FAMILY.map(function(f){return f.type;});
+  return randOf(cands);}
+function botGiveUid(p,cards){
+  /* 交出最不重要的牌：配角優先，其次重複家人，最後數字大的家人 */
+  var counts={};
+  p.hand.forEach(function(c){counts[c.type]=(counts[c.type]||0)+1;});
+  var scored=cards.map(function(c){
+    var info=CARD[c.type],s=Math.random()*2;
+    if(info.kind==="support")s+=6;
+    if(counts[c.type]>=2)s+=4;
+    if(info.kind==="family")s+=info.num*0.2;
+    return {uid:c.uid,s:s};});
+  scored.sort(function(a,b){return b.s-a.s;});
+  return scored[0].uid;}
+function botVictimPick(victims){
+  var pref=["F3","F8","S5","F2","F6","S9","F4","F7","F1","F5","S8","S6","S10"];
+  for(var i=0;i<pref.length;i++)
+    if(victims.indexOf(pref[i])>=0)return pref[i];
+  return randOf(victims);}
+function scheduleBots(){
+  if(!host||host.phase!=="play")return;
+  var actorId=host.pending?host.pending.actorSeatId:
+    (host.turn?host.turn.seatId:null);
+  if(!actorId)return;
+  var actor=playerById(host,actorId);
+  if(!botLike(actor))return;
+  var token=++botToken;
+  if(botTimer)clearTimeout(botTimer);
+  botTimer=setTimeout(function(){botStep(token);},850);}
+function botStep(token){
+  if(token!==botToken||!host||host.phase!=="play")return;
+  var G=host;
+  if(G.pending){
+    var pend=G.pending,actor=playerById(G,pend.actorSeatId);
+    if(!botLike(actor))return;
+    var v=null;
+    if(pend.botPick){try{v=pend.botPick();}catch(e){v=null;}}
+    if(v===null||v===undefined){
+      if(pend.options)v=randOf(pend.options).v;
+      else if(pend.pickUids)v=randOf(pend.pickUids);
+      else if(pend.pickPlayed)v=randOf(pend.pickPlayed);}
+    G.pending=null;
+    pend.cb(v);
+    return;}
+  if(!G.turn)return;
+  var me=playerById(G,G.turn.seatId);
+  if(!me||!botLike(me)||me.eliminated)return;
+  botTurn(me);}
+function botTurn(me){
+  var G=host;
+  if(G.turn.forcedUid){
+    hostHandleAction(me.seatId,{type:"play",uid:G.turn.forcedUid});return;}
+  var playableCards=me.hand.filter(function(c){return playable(G,me,c);});
+  if(G.turn.double){
+    if(playableCards.length){
+      var giveUid=botGiveUid(me,me.hand);
+      var pick=G.turn.playCount===0?botBestPlay(me,playableCards):
+        me.hand.filter(function(c){return c.uid===giveUid;})[0];
+      hostHandleAction(me.seatId,{type:"play",uid:pick.uid});}
+    else if(me.hand.length)
+      hostHandleAction(me.seatId,{type:"play",uid:me.hand[0].uid});
+    return;}
+  var cands=botCandidates(me);
+  if(cands.length===1){
+    hostHandleAction(me.seatId,{type:"accuse",family:cands[0]});return;}
+  if(cands.length===2&&(me.hand.length<=2||Math.random()<0.45)){
+    hostHandleAction(me.seatId,{type:"accuse",family:randOf(cands)});return;}
+  var good=playableCards.filter(function(c){return c.type!=="S10";});
+  if(good.length&&Math.random()<0.78){
+    hostHandleAction(me.seatId,{type:"play",uid:botBestPlay(me,good).uid});return;}
+  var right=neighbor(G,me.seatId,-1);
+  if(right&&me.hand.length&&right.hand.length){
+    hostHandleAction(me.seatId,{type:"exchange"});return;}
+  if(playableCards.length){
+    hostHandleAction(me.seatId,{type:"play",uid:playableCards[0].uid});return;}
+  hostHandleAction(me.seatId,{type:"accuse",family:botAccuseType(me)});}
+function botBestPlay(me,cards){
+  var pref={F3:10,F8:10,S5:9,S9:8,F2:8,F6:8,S1:7,S3:7,F4:6,F7:6,S8:5,S7:5,F1:4,F5:4,S2:3,S4:3,S6:2,S10:-5};
+  var scored=cards.map(function(c){
+    return {c:c,s:(pref[c.type]||0)+Math.random()*3};});
+  scored.sort(function(a,b){return b.s-a.s;});
+  return scored[0].c;}
+
+/* ================= 客人端 ================= */
+function guestJoin(name,code){
+  if(typeof Peer==="undefined"){client.error="連線元件載入失敗，請檢查網路後重新整理。";render();return;}
+  client.mode="guest";client.myName=name;client.code=code;client.error="";client.joining=true;
+  client.solo=false;
+  var peer=new Peer();client.peer=peer;
+  var settled=false;
+  peer.on("open",function(){
+    var conn=peer.connect(PEER_PREFIX+code.toLowerCase(),{reliable:true});
+    client.hostConn=conn;
+    conn.on("open",function(){conn.send({t:"join",name:name});});
+    conn.on("data",function(data){
+      if(!data)return;
+      if(data.t==="state"){settled=true;client.joining=false;client.view=data.view;
+        client.mySeatId=data.view.mySeatId;client.error="";render();}
+      else if(data.t==="reject"){settled=true;client.joining=false;
+        client.error=data.msg||"無法加入房間。";leaveToHome(true);render();}});
+    conn.on("close",function(){
+      if(client.mode==="guest"){
+        client.error="與房主的連線中斷。房主需保持頁面開啟；可用相同名字與房間碼重新加入。";
+        leaveToHome(true);render();}});
+    conn.on("error",function(){
+      if(!settled&&client.mode==="guest"){
+        client.error="找不到房間 "+code+"，請確認房間碼與房主頁面是否開啟。";
+        leaveToHome(true);render();}});
+  });
+  peer.on("error",function(err){
+    if(client.mode!=="guest")return;
+    if(err&&err.type==="peer-unavailable"){
+      client.error="找不到房間 "+code+"，請確認房間碼。";}
+    else if(!settled){
+      client.error="連線發生問題（"+(err&&err.type||"未知")+"），請再試一次。";}
+    else return;
+    leaveToHome(true);render();});
+  render();}
+function sendAction(action){
+  if(client.mode==="host")hostHandleAction(client.mySeatId,action);
+  else if(client.mode==="guest"&&client.hostConn){
+    try{client.hostConn.send({t:"act",action:action});}catch(e){}}}
+function leaveToHome(keepError){
+  botToken++;cancelCountdown();
+  if(botTimer)clearTimeout(botTimer);
+  try{if(client.hostConn)client.hostConn.close();}catch(e){}
+  Object.keys(client.conns).forEach(function(k){try{client.conns[k].close();}catch(e){}});
+  try{if(client.peer)client.peer.destroy();}catch(e){}
+  client.mode=null;client.peer=null;client.hostConn=null;client.conns={};
+  client.view=null;client.mySeatId=null;client.joining=false;client.solo=false;
+  host=null;client.ui.selUid=null;client.ui.accuseOpen=false;client.ui.key="";
+  if(!keepError)client.error="";}
+
+/* ================= 人物卡繪製（原創昭和風剪影） ================= */
+function portraitSvg(c){
+  var skin=c.gender==="F"?"#f2c9a4":"#e8b48c";
+  var hairCol="#2e2018";
+  var bg1=c.kind==="family"?"#f7dfae":"#dfe4ee",bg2=c.cloth;
+  var hair="";
+  if(c.hair==="bun")hair='<circle cx="50" cy="18" r="8" fill="'+hairCol+'"/>'+
+    '<path d="M32 42 Q32 20 50 20 Q68 20 68 42 Q68 30 50 29 Q32 30 32 42Z" fill="'+hairCol+'"/>';
+  else if(c.hair==="long")hair='<path d="M30 78 L30 40 Q30 18 50 18 Q70 18 70 40 L70 78 L60 78 L60 44 Q60 30 50 30 Q40 30 40 44 L40 78Z" fill="'+hairCol+'"/>';
+  else if(c.hair==="bob")hair='<path d="M31 62 L31 40 Q31 18 50 18 Q69 18 69 40 L69 62 L59 62 L59 42 Q59 30 50 30 Q41 30 41 42 L41 62Z" fill="'+hairCol+'"/>';
+  else if(c.hair==="cap")hair='<path d="M31 36 Q33 19 50 19 Q67 19 69 36Z" fill="'+c.cloth+'"/>'+
+    '<rect x="28" y="34" width="44" height="5" rx="2.5" fill="#241a12"/>';
+  else if(c.hair==="slick")hair='<path d="M32 40 Q33 19 52 19 Q68 20 68 38 Q60 27 46 28 Q34 29 32 40Z" fill="'+hairCol+'"/>';
+  else if(c.hair==="part")hair='<path d="M32 42 Q32 20 50 20 Q68 20 68 42 Q64 28 50 28 L50 24 Q36 26 32 42Z" fill="'+hairCol+'"/>';
+  else hair='<path d="M32 42 Q32 20 50 20 Q68 20 68 42 Q66 29 50 29 Q34 29 32 42Z" fill="'+hairCol+'"/>';
+  var extra="";
+  if(c.type==="S5"||c.type==="S9")extra='<circle cx="43" cy="44" r="5.5" fill="none" stroke="#33241a" stroke-width="1.6"/>'+
+    '<circle cx="57" cy="44" r="5.5" fill="none" stroke="#33241a" stroke-width="1.6"/>'+
+    '<line x1="48.5" y1="44" x2="51.5" y2="44" stroke="#33241a" stroke-width="1.6"/>';
+  if(c.type==="S4")extra='<rect x="47" y="66" width="6" height="14" fill="#e8e2d4"/>';
+  if(c.type==="S7")extra='<path d="M36 26 Q50 14 64 26 L64 31 Q50 21 36 31Z" fill="#fff8ec"/>';
+  if(c.type==="S3")extra='<circle cx="50" cy="74" r="5" fill="#c9a24d"/>';
+  if(c.type==="F1"||c.type==="F6")extra='<path d="M42 56 Q50 60 58 56 L58 60 Q50 63 42 60Z" fill="'+hairCol+'"/>';
+  return '<svg class="art" viewBox="0 0 100 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
+   '<defs><linearGradient id="g'+c.type+'" x1="0" y1="0" x2="0" y2="1">'+
+   '<stop offset="0" stop-color="'+bg1+'"/><stop offset="1" stop-color="'+bg2+'"/></linearGradient></defs>'+
+   '<rect width="100" height="92" fill="url(#g'+c.type+')"/>'+
+   '<circle cx="82" cy="16" r="11" fill="#f4a259" opacity=".65"/>'+
+   '<path d="M14 92 Q18 66 50 66 Q82 66 86 92Z" fill="'+c.cloth+'"/>'+
+   '<path d="M42 67 L50 78 L58 67 L54 65 L50 71 L46 65Z" fill="#fff8ec"/>'+
+   '<rect x="44" y="56" width="12" height="12" rx="4" fill="'+skin+'"/>'+
+   '<ellipse cx="50" cy="43" rx="16" ry="18" fill="'+skin+'"/>'+hair+
+   '<circle cx="44" cy="45" r="1.7" fill="#33241a"/><circle cx="56" cy="45" r="1.7" fill="#33241a"/>'+
+   '<path d="M45 54 Q50 57 55 54" fill="none" stroke="#9c5a4a" stroke-width="1.8" stroke-linecap="round"/>'+
+   extra+'</svg>';}
+function cardHtml(type,opts){
+  opts=opts||{};
+  var c=CARD[type];
+  var cls="pcard"+(opts.small?" small":"")+(opts.dead?" dead":"")+
+    (opts.pickable?" pickable":"")+(opts.selected?" selected":"");
+  var inner=(c.bolt?'<span class="bolt">⚡被害者</span>':'')+
+    (c.cond?'<span class="cond">手牌≤'+c.cond+'</span>':'')+
+    portraitSvg(c)+
+    '<span class="body" style="display:block"><span class="nm">'+esc(cardName(type))+'</span>'+
+    '<span class="meta2" style="display:block">'+(c.kind==="family"?"家人":"配角")+"・"+genderTxt(c.gender)+
+    (opts.byName?"・"+esc(opts.byName)+"打出":"")+'</span>'+
+    '<span class="desc" style="display:block">'+esc(c.desc)+'</span></span>';
+  if(opts.onclick)
+    return '<button type="button" class="'+cls+'" onclick="'+opts.onclick+'"'+
+      (opts.disabled?" disabled":"")+' aria-label="'+esc(cardName(type))+'">'+inner+'</button>';
+  return '<div class="'+cls+'">'+inner+'</div>';}
+
+/* ================= 畫面：首頁／準備室 ================= */
+function rulesHtml(){
+  var fam=FAMILY.map(function(c){
+    return '<li><b>'+cardName(c.type)+'（'+genderTxt(c.gender)+'）</b>：'+c.desc+'</li>';}).join("");
+  var sup=SUPPORT.map(function(c){
+    return '<li><b>'+c.name+'（'+genderTxt(c.gender)+(c.bolt?"，⚡打出即被害者":"")+'）</b>：'+c.desc+'</li>';}).join("");
+  return '<details class="rules card"><summary>遊戲規則</summary><ul>'+
+  '<li><b>背景</b>：福澤家宅邸家族密會隔天發現一具屍體，所有家人都有不在場證明。你是受邀偵探，比其他人更快找出真正的犯人。3～6 人，約 10～20 分鐘。</li>'+
+  '<li><b>配件</b>：家人卡 8 種各 2 張（共 16 張），配角卡 10 種各 1 張。犯人一定是家人之一。</li>'+
+  '<li><b>設置</b>：家人 1～8 號各取 1 張洗牌，抽 1 張攤開是<b>第一位被害者</b>，抽 1 張蓋著是<b>犯人</b>。剩 14 張家人加入配角洗牌平均發完（3 人配角 1 張、每人 5 張；4 人配角 2 張每人 4 張，或配角 6 張每人 5 張，房主可選；5 人配角 6 張每人 4 張；6 人配角 10 張每人 4 張），沒有牌庫。</li>'+
+  '<li><b>起始</b>：持有與第一位被害者相同家人卡的玩家先開始，必須先打出該卡執行效果，之後順時針輪流。</li>'+
+  '<li><b>回合三選一</b>：①<b>情報交換</b>——與右邊玩家雙方各選 1 張手牌同時交換。②<b>事件發生</b>——打出 1 張手牌執行效果，能執行就要執行；有手牌數條件的配角未滿足時不能打出。③<b>宣告犯人</b>——說出一名家人並私下查看犯人卡，猜對立即獲勝，猜錯淘汰且全部手牌給右邊存活玩家。</li>'+
+  '<li><b>被害者</b>：家人兩張都打出＝被害者（絕非犯人）；左上角有 ⚡ 的配角打出即被害者；無 ⚡ 的配角打出不成為被害者。場上打出牌分被害者區／非被害者區公開。</li>'+
+  '<li><b>淘汰與勝負</b>：行動結束後手牌 0 張者淘汰；猜錯淘汰；猜對者獲勝；全員淘汰則犯人獲勝（最後一人也要親自猜中，沒有自動獲勝）。</li>'+
+  '</ul><h3 style="margin:12px 0 4px">家人卡（各 2 張）</h3><ul>'+fam+'</ul>'+
+  '<h3 style="margin:12px 0 4px">配角卡（各 1 張）</h3><ul>'+sup+'</ul></details>';}
+function bannerHtml(){
+  return '<header class="banner"><h1>福澤家的落日</h1>'+
+  '<div class="en">SUNSET AT THE FUKUZAWA HOUSE</div>'+
+  '<p>臆斷推理殺人事件。家族密會隔天，宅邸裡發現一具屍體——犯人就藏在八名家人之中。交換情報、打出事件、排除嫌疑，比所有人更快宣告犯人。3～6 人多人連線，房間碼加入不用帳號。</p></header>';}
+function render(){
+  var app=document.getElementById("app");
+  if(!client.mode||!client.view){app.innerHTML=renderHome();}
+  else if(client.view.phase==="lobby"){app.innerHTML=renderLobby();}
+  else{app.innerHTML=renderGame();}
+  var nameEl=document.getElementById("nameInput");
+  if(nameEl&&document.activeElement!==nameEl&&client.home._focusName){nameEl.focus();client.home._focusName=false;}}
+function renderHome(){
+  var h=client.home;
+  var seg=[3,4,5,6].map(function(n){
+    return '<button type="button" class="'+(h.count===n?"on":"")+'" onclick="uiHomeCount('+n+')">'+n+' 人</button>';}).join("");
+  var html=bannerHtml();
+  if(client.error)html+='<div class="err">'+esc(client.error)+'</div>';
+  if(client.joining)html+='<div class="notice">正在加入房間 '+esc(client.code)+'，請稍候…</div>';
+  html+='<div class="home-grid">'+
+   '<section class="card"><h2>開房間／單人測試</h2>'+
+    '<label class="fld" for="nameInput">你的名字</label>'+
+    '<input type="text" id="nameInput" maxlength="12" placeholder="例如：阿明" value="'+esc(h.name)+'" oninput="client.home.name=this.value">'+
+    '<label class="fld">總人數（快速單人測試用；開房間可在準備室再調整）</label>'+
+    '<div class="seg">'+seg+'</div>'+
+    '<button type="button" class="btn primary home-btn" onclick="uiCreate()">建立房間（進準備室）</button>'+
+    '<button type="button" class="btn home-btn" onclick="uiSolo()">快速單人測試（直接開始）</button>'+
+    '<p class="note">多人房間先進準備室：房主設定人數與機器人補位，全員按「準備」後倒數 3 秒開局，不能跳過。'+
+    '快速單人測試是唯一可直接開始的入口，不足的人數由機器人補上。房間由房主裝置主持，遊玩期間請房主保持頁面開啟；不用帳號，把房間碼給朋友即可。</p></section>'+
+   '<section class="card"><h2>加入房間</h2>'+
+    '<label class="fld" for="joinNameInput">你的名字</label>'+
+    '<input type="text" id="joinNameInput" maxlength="12" placeholder="例如：小華" value="'+esc(h.joinName)+'" oninput="client.home.joinName=this.value">'+
+    '<label class="fld" for="codeInput">房間碼</label>'+
+    '<input type="text" id="codeInput" class="code-input" maxlength="4" placeholder="ABCD" value="'+esc(h.code)+'" oninput="client.home.code=this.value.toUpperCase()">'+
+    '<button type="button" class="btn primary home-btn" onclick="uiJoin()">用房間碼加入</button>'+
+    '<p class="note">向房主拿 4 碼房間碼即可加入。斷線時用相同名字與房間碼重新加入，會回到原本座位（斷線期間由機器人託管）。</p></section></div>';
+  html+=rulesHtml();
+  return html;}
+function actionBarHtml(title,instr,controls){
+  return '<div class="actionbar"><div class="roomline"><span>房間碼</span>'+
+   '<span class="roomcode">'+esc(client.code)+'</span>'+
+   '<span>'+(client.solo?"單人測試（機器人補位）":(client.mode==="host"?"你是房主":"已加入房間"))+'</span>'+
+   '</div><div class="phase">'+title+'</div>'+
+   (instr?'<div class="instr">'+instr+'</div>':'')+
+   (controls?'<div class="controls">'+controls+'</div>':'')+'</div>';}
+function connBadge(p){
+  if(p.isBot)return '<span class="badge">機器人</span>';
+  if(!p.connected)return '<span class="badge warn">斷線・機器人託管</span>';
+  return '<span class="conn"><i></i>連線中</span>';}
+function settingsSummary(s){
+  return "總人數 "+s.playerCount+" 人・配角 "+supportCount(s)+" 張・每人手牌 "+handSize(s)+" 張"+
+    (s.playerCount===4?(s.supportMode==="many"?"（4人多配角模式）":"（4人標準模式）"):"");}
+function renderLobby(){
+  var v=client.view,isHost=(client.mode==="host");
+  var hs=v.players.filter(function(p){return !p.isBot;}).length;
+  var slots=v.settings.playerCount-v.settings.botCount;
+  var title,instr,controls="";
+  if(v.step==="settings"){
+    title="準備室・步驟一：房主設定";
+    instr=isHost?"設定總人數、機器人補位"+(v.settings.playerCount===4?"與配角模式":"")+"，再按「下一步：全員準備」。目前已加入 "+hs+" 位真人。":
+      "房主正在設定人數，請稍候。目前已加入 "+hs+" 位真人。";
+  }else{
+    title="準備室・步驟二：全員準備";
+    instr="座位滿（"+slots+" 位真人）且全員按「準備」後，倒數 3 秒自動開局。取消準備、加入或離開都會停止倒數並重置準備。";
+  }
+  controls='<button type="button" class="btn danger" onclick="uiLeave()">離開房間</button>';
+  var html=actionBarHtml(title,instr,controls);
+  if(v.countdown!=null)html+='<div class="card"><div class="countdown">全員準備完成，'+v.countdown+' 秒後開局…</div></div>';
+  html+='<div class="room-grid"><section class="card">';
+  if(v.step==="settings"){
+    html+='<h2><span class="step-tag">步驟一</span>房間設定</h2>';
+    if(isHost){
+      var seg=[3,4,5,6].map(function(n){
+        return '<button type="button" class="'+(v.settings.playerCount===n?"on":"")+
+        '" onclick="uiSettings({playerCount:'+n+'})">'+n+' 人</button>';}).join("");
+      html+='<label class="fld">總人數</label><div class="seg">'+seg+'</div>'+
+       '<label class="fld">機器人補位</label><div class="row">'+
+       '<span class="stepper"><button type="button" aria-label="減少機器人" onclick="uiSettings({botCount:'+(v.settings.botCount-1)+'})">−</button>'+
+       '<span class="n">'+v.settings.botCount+'</span>'+
+       '<button type="button" aria-label="增加機器人" onclick="uiSettings({botCount:'+(v.settings.botCount+1)+'})">＋</button></span>'+
+       '<span class="muted">真人座位 '+(v.settings.playerCount-v.settings.botCount)+' 位</span></div>';
+      if(v.settings.playerCount===4){
+        html+='<label class="fld">4 人配角模式</label><div class="seg">'+
+         '<button type="button" class="'+(v.settings.supportMode!=="many"?"on":"")+
+         '" onclick="uiSettings({supportMode:\'std\'})">配角 2 張・手牌 4 張</button>'+
+         '<button type="button" class="'+(v.settings.supportMode==="many"?"on":"")+
+         '" onclick="uiSettings({supportMode:\'many\'})">配角 6 張・手牌 5 張</button></div>';}
+      html+='<p class="note">'+settingsSummary(v.settings)+'。</p>'+
+       '<button type="button" class="btn primary home-btn" onclick="sendAction({type:\'toReady\'})">下一步：全員準備</button>'+
+       '<p class="note">改設定會重置全員準備狀態。把房間碼 '+esc(client.code)+' 給朋友，他們輸入名字與房間碼就能加入。</p>';
+    }else{
+      html+='<p class="instr">'+settingsSummary(v.settings)+'，機器人補位 <b>'+v.settings.botCount+
+       ' 位</b>，真人座位 <b>'+slots+' 位</b>。</p><p class="note">等房主完成設定進入準備步驟。</p>';
+    }
+  }else{
+    var me=v.players.filter(function(p){return p.seatId===v.mySeatId;})[0];
+    html+='<h2><span class="step-tag">步驟二</span>全員準備</h2>'+
+     '<p class="instr">'+settingsSummary(v.settings)+'（真人 '+slots+' 位＋機器人 '+v.settings.botCount+' 位）。</p>';
+    if(hs<slots)html+='<p class="note">還差 '+(slots-hs)+' 位真人加入（房間碼 '+esc(client.code)+'）。</p>';
+    if(me)html+=me.ready?
+      '<button type="button" class="btn home-btn" onclick="sendAction({type:\'ready\',ready:false})">取消準備</button>':
+      '<button type="button" class="btn primary home-btn" onclick="sendAction({type:\'ready\',ready:true})">我準備好了</button>';
+    if(isHost)html+='<button type="button" class="btn home-btn" onclick="sendAction({type:\'toSettings\'})">回上一步改設定</button>'+
+     '<p class="note">房主不能繞過未準備的玩家；全員準備且座位滿才會倒數開局。</p>';
+  }
+  html+='</section><section class="card"><h2>玩家（'+hs+'／'+slots+' 位真人）</h2>';
+  v.players.forEach(function(p){
+    html+='<div class="player'+(p.seatId===v.mySeatId?" me":"")+'">'+
+     '<span class="dot" style="background:'+p.color+'"></span>'+
+     '<span class="nm">'+esc(p.name)+(p.seatId===v.mySeatId?"（你）":"")+'</span>'+connBadge(p)+
+     (v.step==="ready"?(p.ready?'<span class="badge readyb">已準備</span>':'<span class="badge warn">未準備</span>'):'')+
+     '</div>';});
+  for(var i=hs;i<slots;i++)
+    html+='<div class="player"><span class="dot" style="background:var(--line)"></span>'+
+     '<span class="nm muted">等待真人加入…</span><span class="meta">房間碼 '+esc(client.code)+'</span></div>';
+  if(v.settings.botCount>0)
+    html+='<p class="note">開局時另有 '+v.settings.botCount+' 位機器人補位。</p>';
+  html+='</section></div>';
+  html+=rulesHtml();
+  return html;}
+
+/* ================= 畫面：遊戲 ================= */
+function nameOf(v,seatId){
+  var p=v.players.filter(function(x){return x.seatId===seatId;})[0];
+  return p?p.name:"？";}
+function neighborName(v,dir){
+  var n=v.players.length,i=-1;
+  v.players.forEach(function(p,k){if(p.seatId===v.mySeatId)i=k;});
+  for(var k=1;k<=n;k++){var p=v.players[((i+dir*k)%n+n)%n];
+    if(!p.eliminated&&p.seatId!==v.mySeatId)return p.name;}
+  return null;}
+function renderGame(){
+  var v=client.view;
+  var me=v.players.filter(function(p){return p.seatId===v.mySeatId;})[0];
+  var cur=v.players.filter(function(p){return p.seatId===v.turnSeatId;})[0];
+  var myTurn=(v.phase==="play"&&v.turnSeatId===v.mySeatId&&!v.pending);
+  var key=v.phase+"|"+v.turnSeatId+"|"+(v.pending?v.pending.actorSeatId+v.pending.prompt:"-")+
+    "|"+v.myHand.map(function(c){return c.uid;}).join(",");
+  if(client.ui.key!==key){client.ui.key=key;client.ui.selUid=null;client.ui.accuseOpen=false;}
+  var title,instr,controls="";
+  var leaveBtn='<button type="button" class="btn danger" onclick="uiLeave()">'+
+    (client.mode==="host"?"中止／離開":"離開")+'</button>';
+  if(v.phase==="over"){
+    title=v.culpritWin?"犯人獲勝":(nameOf(v,v.winnerSeatId)+" 抓到犯人！");
+    instr=v.lastEvent?esc(v.lastEvent.text):"";
+    if(client.mode==="host")
+      controls='<button type="button" class="btn primary big" onclick="sendAction({type:\'abort\'})">回到準備室再來一局</button>';
+    else controls='<span class="muted" style="font-weight:700">等待房主回到準備室…</span>';
+    controls+=leaveBtn;
+  }else if(v.pending&&v.pending.actorSeatId===v.mySeatId){
+    title="輪到你選擇";
+    instr=esc(v.pending.prompt);
+    if(v.pending.options)
+      controls=v.pending.options.map(function(o){
+        return '<button type="button" class="btn primary" onclick="uiPrompt(\''+
+          esc(String(o.v)).replace(/'/g,"\\'")+'\')">'+esc(o.label)+'</button>';}).join("");
+    else if(v.pending.pickUids)
+      instr+="（點下方金框的手牌）";
+    else if(v.pending.pickPlayed)
+      instr+="（點場上金框的牌）";
+    controls+=leaveBtn;
+  }else if(v.pending){
+    var actor=v.players.filter(function(p){return p.seatId===v.pending.actorSeatId;})[0];
+    title="等待 "+esc(actor?actor.name:"玩家")+" 選擇";
+    instr=actor?(actor.isBot?"機器人思考中…":(!actor.connected?"該玩家斷線，由機器人託管選擇…":"對方正在做選擇…")):"";
+    controls=leaveBtn;
+  }else if(myTurn){
+    var ti=v.turnInfo||{};
+    if(ti.forcedUid){
+      title="你的回合・打出第一位被害者";
+      instr="你持有與第一位被害者相同的家人卡，必須先打出它執行效果。點該卡再按「打出」。";
+    }else if(ti.double&&ti.playCount===0){
+      title="你的回合・家庭醫生的指示";
+      instr="本回合必須打出2張牌：先打1張執行能力，再打1張白打。點手牌再按「打出」。";
+    }else if(ti.double){
+      title="你的回合・再打1張（白打）";
+      instr="再打出1張牌（不執行能力，但仍會判定是否成為被害者）。";
+    }else{
+      title="你的回合";
+      instr="三選一：與右邊玩家情報交換、打出1張手牌執行效果、或宣告犯人（猜對獲勝、猜錯淘汰）。";
+    }
+    var sel=v.myHand.filter(function(c){return c.uid===client.ui.selUid;})[0];
+    if(sel){
+      var sc=CARD[sel.type];
+      var anyPlayable=v.myHand.some(function(c){
+        var cc=CARD[c.type];return !cc.cond||v.myHand.length<=cc.cond;});
+      var canPlay=ti.forcedUid?sel.uid===ti.forcedUid:
+        (!sc.cond||v.myHand.length<=sc.cond||(ti.double&&(ti.playCount>=1||!anyPlayable)));
+      controls+='<button type="button" class="btn primary big" '+(canPlay?"":"disabled")+
+        ' onclick="uiPlay()">打出「'+esc(cardName(sel.type))+'」</button>'+
+        '<span class="small muted">'+esc(sc.desc)+
+        (canPlay?"":"（手牌 "+v.myHand.length+" 張，未滿足手牌≤"+sc.cond+"，現在不能打出）")+'</span>';
+    }
+    if(!ti.forcedUid&&!ti.double){
+      var rn=neighborName(v,-1);
+      if(rn)controls+='<button type="button" class="btn teal" onclick="uiExchange()">情報交換（右邊：'+esc(rn)+'）</button>';
+      controls+='<button type="button" class="btn" onclick="uiToggleAccuse()">宣告犯人</button>';
+    }
+    controls+=leaveBtn;
+  }else{
+    title=cur?("輪到 "+esc(cur.name)):"等待中";
+    instr=cur?(cur.isBot?"機器人思考中…":(!cur.connected?"該玩家斷線，由機器人託管…":
+      "等待對方行動…")):"";
+    if(me&&me.eliminated)instr="你已被淘汰，觀戰中。"+instr;
+    controls=leaveBtn;
+  }
+  var html=actionBarHtml(title,instr,controls);
+  if(client.ui.accuseOpen&&myTurn){
+    html+='<section class="card"><h2>宣告犯人</h2>'+
+     '<p class="instr">選一名家人宣告。猜對立即獲勝；猜錯你將被淘汰，全部手牌交給右邊存活玩家。</p>'+
+     '<div class="fam-grid">'+FAMILY.map(function(c){
+       var st=familyStatus(v,c.type);
+       return '<button type="button" class="btn" onclick="uiAccuse(\''+c.type+'\')">'+
+         cardName(c.type)+"（"+genderTxt(c.gender)+"）"+(st.out?"・已排除":"")+'</button>';}).join("")+
+     '</div></section>';}
+  if(v.lastEvent&&(v.phase==="over"||v.played.length<=2))
+    html+='<div class="event'+(v.phase==="over"?" win":"")+' pop">'+esc(v.lastEvent.text)+'</div>';
+  /* 中央：第一被害者＋犯人蓋牌 */
+  html+='<section class="card"><div class="table-center">'+
+   '<div class="center-slot">'+
+     (v.firstVictimType?cardHtml(v.firstVictimType,{dead:true}):"")+
+     '<div class="cap">第一位被害者</div><div class="sub">開局攤開</div></div>'+
+   '<div class="center-slot">'+
+     (v.phase==="over"&&v.culpritType?cardHtml(v.culpritType,{}):
+       '<div class="cardback" aria-label="犯人蓋牌"></div>')+
+     '<div class="cap">犯人</div><div class="sub">'+
+     (v.phase==="over"?"已揭曉":"蓋著，宣告時私下查看")+'</div></div>'+
+   '</div></section>';
+  /* 玩家座位 */
+  var ln=neighborName(v,1),rn2=neighborName(v,-1);
+  html+='<section class="card"><h2>偵探們'+
+   (ln||rn2?'<span class="small muted">　你的左邊：'+esc(ln||"—")+'・右邊：'+esc(rn2||"—")+'</span>':"")+
+   '</h2><div class="pgrid">';
+  v.players.forEach(function(p){
+    var backs="";
+    for(var i=0;i<p.handCount;i++)backs+='<span class="miniback"></span>';
+    html+='<div class="seat'+(p.seatId===v.mySeatId?" me":"")+
+     (p.seatId===v.turnSeatId&&v.phase==="play"?" turn":"")+(p.eliminated?" elim":"")+'">'+
+     '<div class="top"><span class="dot" style="background:'+p.color+'"></span>'+
+     '<span class="nm">'+esc(p.name)+(p.seatId===v.mySeatId?"（你）":"")+'</span>'+connBadge(p)+
+     (p.seatId===v.turnSeatId&&v.phase==="play"?'<span class="badge turnb">行動中</span>':"")+
+     (p.eliminated?'<span class="badge warn">已淘汰</span>':"")+
+     (v.phase==="over"&&v.winnerSeatId===p.seatId?'<span class="badge readyb">獲勝</span>':"")+
+     '</div><div class="backs">'+backs+
+     '<span class="small muted" style="margin-left:5px">手牌 '+p.handCount+' 張</span></div></div>';});
+  html+='</div></section>';
+  /* 場上已打出 */
+  var victims=v.played.filter(function(e){return e.victim;});
+  var nonVictims=v.played.filter(function(e){return !e.victim;});
+  var pickPlayed=(v.pending&&v.pending.actorSeatId===v.mySeatId)?v.pending.pickPlayed:null;
+  function playedCard(e){
+    var pickable=pickPlayed&&pickPlayed.indexOf(e.uid)>=0;
+    return cardHtml(e.type,{small:true,dead:e.victim,pickable:pickable,
+      byName:e.bySeatId?nameOf(v,e.bySeatId):null,
+      onclick:pickable?"uiPrompt("+e.uid+")":null});}
+  html+='<section class="card"><h2>被害者區（絕非犯人）</h2><div class="zone">'+
+   victims.map(playedCard).join("")+'</div>'+
+   '<h2 style="margin-top:16px">非被害者區（已打出）</h2><div class="zone">'+
+   nonVictims.map(playedCard).join("")+'</div></section>';
+  /* 我的手牌 */
+  var pickUids=(v.pending&&v.pending.actorSeatId===v.mySeatId)?v.pending.pickUids:null;
+  html+='<section class="card"><h2>你的手牌（'+v.myHand.length+' 張）</h2>';
+  if(me&&me.eliminated)html+='<p class="instr muted">你已被淘汰。</p>';
+  else if(!v.myHand.length)html+='<p class="instr muted">沒有手牌。</p>';
+  else{
+    html+='<div class="hand">'+v.myHand.map(function(c){
+      var info=CARD[c.type];
+      var pickable=pickUids&&pickUids.indexOf(c.uid)>=0;
+      var selectable=myTurn&&(!v.turnInfo||!v.turnInfo.forcedUid||v.turnInfo.forcedUid===c.uid);
+      var condFail=info.cond&&v.myHand.length>info.cond&&
+        !(v.turnInfo&&v.turnInfo.forcedUid===c.uid);
+      return cardHtml(c.type,{pickable:pickable,
+        selected:client.ui.selUid===c.uid,
+        disabled:!!(pickUids&&!pickable)||!!(myTurn&&!selectable),
+        onclick:pickable?"uiPrompt("+c.uid+")":
+          (selectable?"uiSelectCard("+c.uid+")":null)});
+    }).join("")+'</div>';
+    if(myTurn&&!client.ui.selUid)
+      html+='<p class="note">點一張手牌查看效果並打出；有「手牌≤N」條件的配角，手牌太多時不能打出。</p>';
+  }
+  html+='</section>';
+  /* 人物提示表＋嫌疑排除 */
+  html+='<section class="card"><h2>人物提示表・嫌疑排除</h2>'+
+   '<h3 style="margin-top:6px">家人（犯人在其中，兩張都打出＝被害者排除）</h3><div class="hint-grid">'+
+   FAMILY.map(function(c){
+     var st=familyStatus(v,c.type);
+     return '<div class="hint'+(st.out?" out":"")+'"><span class="st">'+st.label+'</span>'+
+       '<b>'+cardName(c.type)+'（'+genderTxt(c.gender)+'）</b><br>'+esc(c.desc)+'</div>';}).join("")+
+   '</div><h3 style="margin-top:14px">配角（各1張，⚡打出即被害者）</h3><div class="hint-grid">'+
+   SUPPORT.map(function(c){
+     var played=v.played.filter(function(e){return e.type===c.type;})[0];
+     var label=played?(played.victim?"被害者":"已打出"):"未出現";
+     return '<div class="hint'+(played&&played.victim?" out":"")+'"><span class="st">'+label+'</span>'+
+       '<b>'+c.name+'（'+genderTxt(c.gender)+(c.bolt?" ⚡":"")+'）</b><br>'+esc(c.desc)+'</div>';}).join("")+
+   '</div></section>';
+  if(v.myNotes.length)
+    html+='<section class="card"><h2>你的私下紀錄（只有你看得到）</h2><div class="notes">'+
+     v.myNotes.map(function(n){return '<div>'+esc(n)+'</div>';}).join("")+'</div></section>';
+  html+='<section class="card"><h2>對局紀錄</h2><div class="log">'+
+   v.log.map(function(m){return '<div>'+esc(m)+'</div>';}).join("")+'</div></section>';
+  html+=rulesHtml();
+  return html;}
+function familyStatus(v,type){
+  var played=v.played.filter(function(e){return e.type===type;}).length;
+  var inHand=v.myHand.filter(function(c){return c.type===type;}).length;
+  if(played>=2)return {out:true,label:"被害者・排除"};
+  var parts=[];
+  if(played)parts.push("已打出 "+played+" 張");
+  if(inHand)parts.push("你手中有 "+inHand+" 張");
+  if(played+inHand>=2)return {out:true,label:parts.join("・")+"・排除"};
+  return {out:false,label:parts.length?parts.join("・"):"嫌疑中"};}
+
+/* ================= 操作 ================= */
+function uiHomeCount(n){client.home.count=n;render();}
+function readHomeName(){
+  var el=document.getElementById("nameInput");
+  if(el)client.home.name=el.value;
+  return (client.home.name||"").trim().slice(0,12);}
+function uiCreate(){
+  var name=readHomeName();
+  if(!name){client.error="請先輸入你的名字。";client.home._focusName=true;render();return;}
+  client.error="";
+  hostCreateRoom(name,{playerCount:client.home.count,botCount:0,supportMode:"std"},false);}
+function uiSolo(){
+  var name=readHomeName()||"你";
+  client.error="";
+  hostCreateRoom(name,{playerCount:client.home.count,botCount:client.home.count-1,supportMode:"std"},true);}
+function uiJoin(){
+  var nameEl=document.getElementById("joinNameInput");
+  var codeEl=document.getElementById("codeInput");
+  if(nameEl)client.home.joinName=nameEl.value;
+  if(codeEl)client.home.code=codeEl.value.toUpperCase();
+  var name=(client.home.joinName||"").trim().slice(0,12);
+  var code=(client.home.code||"").trim().toUpperCase();
+  if(!name){client.error="請先輸入你的名字。";render();return;}
+  if(code.length!==4){client.error="請輸入 4 碼房間碼。";render();return;}
+  client.error="";
+  guestJoin(name,code);}
+function uiSettings(patch){
+  var s=Object.assign({},client.view.settings,patch);
+  sendAction({type:"settings",settings:s});}
+function uiSelectCard(uid){
+  client.ui.selUid=(client.ui.selUid===uid)?null:uid;
+  render();}
+function uiPlay(){
+  if(client.ui.selUid==null)return;
+  var uid=client.ui.selUid;client.ui.selUid=null;
+  sendAction({type:"play",uid:uid});}
+function uiExchange(){
+  uiConfirm("情報交換","與右邊玩家雙方各選1張手牌同時交換，互不知道對方挑哪張。確定交換？","確定交換",
+    function(){sendAction({type:"exchange"});});}
+function uiToggleAccuse(){
+  client.ui.accuseOpen=!client.ui.accuseOpen;render();}
+function uiAccuse(famType){
+  uiConfirm("宣告犯人","宣告犯人是「"+cardName(famType)+"」？猜對立即獲勝；猜錯你將被淘汰，全部手牌交給右邊存活玩家。",
+    "確定宣告",function(){
+      client.ui.accuseOpen=false;
+      sendAction({type:"accuse",family:famType});});}
+function uiPrompt(value){
+  sendAction({type:"prompt",value:value});}
+function uiConfirm(title,text,okLabel,cb){
+  document.getElementById("confirmTitle").textContent=title;
+  document.getElementById("confirmText").textContent=text;
+  document.getElementById("confirmOk").textContent=okLabel;
+  document.getElementById("confirmOverlay").hidden=false;
+  confirmCb=cb;}
+function uiConfirmCancel(){
+  document.getElementById("confirmOverlay").hidden=true;confirmCb=null;}
+function uiConfirmOk(){
+  document.getElementById("confirmOverlay").hidden=true;
+  var cb=confirmCb;confirmCb=null;
+  if(cb)cb();}
+function uiLeave(){
+  var v=client.view;
+  if(client.mode==="host"&&v&&v.phase!=="lobby"){
+    uiConfirm("中止對局並離開？","你是房主，離開後房間將關閉，所有玩家都會斷線。想保留房間請等對局結束後用「回到準備室再來一局」。","中止並離開",
+      function(){leaveToHome(false);render();});}
+  else if(client.mode==="host"){
+    uiConfirm("關閉房間？","你是房主，離開後房間將關閉，已加入的玩家會斷線。","關閉房間",
+      function(){leaveToHome(false);render();});}
+  else{
+    uiConfirm("離開房間？","離開後可用相同名字與房間碼重新加入（對局中由機器人託管）。","確定離開",
+      function(){leaveToHome(false);render();});}}
+render();
+</script>
+</body>
+</html>
