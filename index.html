@@ -402,15 +402,27 @@ font-size:.76rem;line-height:1.55;min-height:66px;text-align:left}
 .pcard.big .face-name{font-size:2.15rem;margin-top:44px}
 .pcard.big .face-effect{font-size:.92rem;min-height:84px;padding:10px 12px}
 .pcard.dead .face-art .art{filter:grayscale(.85) brightness(.78)}
-.pcard.dead:after{top:24%;background:rgba(255,255,255,.9);color:#b3261e;border-color:#b3261e;z-index:4}
-.pcard.small.dead:after{top:21%}
+.pcard.excluded .face-art .art{filter:saturate(.45)}
+/* 小章固定在右上角人物圖區（性別標籤下方），不遮左側直式姓名與稱號 */
+.pcard.dead:after,.pcard.excluded:after{position:absolute;top:31px;right:6px;left:auto;
+transform:rotate(-8deg);font-size:.68rem;line-height:1.3;padding:1px 6px;
+letter-spacing:.08em;border-width:1.5px;border-radius:5px;z-index:5;
+pointer-events:none;white-space:nowrap}
+.pcard.dead:after{background:rgba(255,255,255,.93);color:#b3261e;border-color:#b3261e}
+.pcard.excluded:after{content:"已排除";background:rgba(227,244,241,.95);
+color:#14524b;border-color:#175e57}
+.pcard.small.dead:after,.pcard.small.excluded:after{top:28px;right:5px;
+font-size:.62rem;padding:0 5px}
+.pcard.big.dead:after,.pcard.big.excluded:after{top:40px;right:8px;font-size:.8rem}
 :root[data-theme="dark"] .pcard{background:#ffffff;color:#111111;border-color:#222222}
-:root[data-theme="dark"] .pcard.dead:after{background:rgba(255,255,255,.9);color:#b3261e;border-color:#b3261e}
+:root[data-theme="dark"] .pcard.dead:after{background:rgba(255,255,255,.93);color:#b3261e;border-color:#b3261e}
+:root[data-theme="dark"] .pcard.excluded:after{background:rgba(227,244,241,.95);color:#14524b;border-color:#175e57}
 .dialog .cardface{margin:4px 0 12px;text-align:center}
 /* 人物提示表改用真牌面 */
 .hint-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .hintcard{min-width:0}
 .hintcard .pcard{width:100%}
+.hintcard .pcard.small{width:100%}
 .hintcard .st{display:block;font-size:.78rem;font-weight:900;color:var(--main);margin:0 0 5px;text-align:right}
 .hintcard.out .pcard{opacity:.75}
 /* 設置表 */
@@ -1882,6 +1894,7 @@ function cardHtml(type,opts){
   opts=opts||{};
   var c=CARD[type];
   var cls="pcard"+(opts.small?" small":"")+(opts.big?" big":"")+(opts.dead?" dead":"")+
+    (opts.excluded?" excluded":"")+
     (opts.pickable?" pickable":"")+(opts.selected?" selected":"");
   var condLine=c.cond?'<span class="condline">【打出條件：手牌≤'+c.cond+'張】</span>':
     (c.condLabel?'<span class="condline">【'+esc(c.condLabel)+'】</span>':"");
@@ -2384,7 +2397,8 @@ function renderGame(){
    FAMILY.map(function(c){
      var st=familyStatus(v,c.type);
      return '<div class="hintcard'+(st.out?" out":"")+'"><span class="st">'+st.label+'</span>'+
-       cardHtml(c.type,{small:true,dead:st.out,onclick:"uiCardInfo('"+c.type+"')"})+'</div>';}).join("")+
+       cardHtml(c.type,{small:true,dead:st.victim,excluded:st.out&&!st.victim,
+         onclick:"uiCardInfo('"+c.type+"')"})+'</div>';}).join("")+
    '</div><h3 style="margin-top:14px">配角（各1張，閃電圖示打出即被害者）</h3><div class="hint-grid">'+
    SUPPORT.map(function(c){
      var played=v.played.filter(function(e){return e.type===c.type;})[0];
@@ -2403,12 +2417,14 @@ function renderGame(){
 function familyStatus(v,type){
   var played=v.played.filter(function(e){return e.type===type;}).length;
   var inHand=v.myHand.filter(function(c){return c.type===type;}).length;
-  if(played>=2)return {out:true,label:"被害者・排除"};
+  /* 只有兩張都公開打出才是被害者；打出1張＋手中有1張（或手中有2張）
+     只是你自己能排除嫌疑，角色並未成為被害者，標「已排除」 */
+  if(played>=2)return {out:true,victim:true,label:"被害者・已排除"};
   var parts=[];
   if(played)parts.push("已打出 "+played+" 張");
   if(inHand)parts.push("你手中有 "+inHand+" 張");
-  if(played+inHand>=2)return {out:true,label:parts.join("・")+"・排除"};
-  return {out:false,label:parts.length?parts.join("・"):"嫌疑中"};}
+  if(played+inHand>=2)return {out:true,victim:false,label:parts.join("・")+"・已排除"};
+  return {out:false,victim:false,label:parts.length?parts.join("・"):"嫌疑中"};}
 
 /* ================= 操作 ================= */
 function uiHomeCount(n){client.home.count=n;render();}
