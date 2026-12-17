@@ -331,6 +331,32 @@ background:var(--panel2);color:var(--ink);font:inherit;line-height:1.7;resize:ve
  .table{grid-template-columns:158px minmax(0,1fr) 176px}
  .centerpanel .table-center .pcard{width:88px}
  .centerpanel .cardback{width:88px;height:122px}}
+/* 手機版名字一律橫排：不被頭像與標籤擠成一字一行 */
+.pname,.pmeta,.player .nm{writing-mode:horizontal-tb;word-break:normal;overflow-wrap:break-word}
+.pill{white-space:nowrap}
+.prow .backs{flex-wrap:wrap}
+@media(max-width:640px){
+ /* 玩家卡：第一排頭像＋手牌數，名字與狀態各占整排橫著顯示 */
+ .prow{flex-wrap:wrap;align-items:center;min-width:0}
+ .prow .grow{display:contents}
+ .prow .avatar{order:1}
+ .prow .pill{order:2}
+ .prow .pname{order:3;flex:1 1 100%;min-width:0;margin-top:2px;
+  font-size:1rem;line-height:1.4}
+ .prow .pmeta{order:4;flex:1 1 100%;min-width:0;line-height:1.6}
+ .prow .backs{order:5;flex:1 1 100%}
+ /* 準備室玩家列：名字占整排，房主／連線標籤換到下一排，不擠名字 */
+ .player .nm{flex:1 1 calc(100% - 24px);min-width:0;line-height:1.45}
+ .player .meta{margin-left:23px}}
+@media(orientation:landscape) and (max-height:560px){
+ /* 橫式窄玩家欄同樣把名字放整排橫排，避免被頭像擠窄 */
+ .prow{flex-wrap:wrap;align-items:center;min-width:0}
+ .prow .grow{display:contents}
+ .prow .avatar{order:1}
+ .prow .pill{order:2}
+ .prow .pname{order:3;flex:1 1 100%;min-width:0;margin-top:1px;line-height:1.4}
+ .prow .pmeta{order:4;flex:1 1 100%;min-width:0;line-height:1.55}
+ .prow .backs{order:5;flex:1 1 100%}}
 </style>
 </head>
 <body>
