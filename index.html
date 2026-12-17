@@ -357,6 +357,87 @@ background:var(--panel2);color:var(--ink);font:inherit;line-height:1.7;resize:ve
  .prow .pname{order:3;flex:1 1 100%;min-width:0;margin-top:1px;line-height:1.4}
  .prow .pmeta{order:4;flex:1 1 100%;min-width:0;line-height:1.55}
  .prow .backs{order:5;flex:1 1 100%}}
+
+/* ===== 牌面（照實體卡版式：左上圓徽、直式稱號與姓名、人物圖、黑底效果框） ===== */
+.pcard{width:140px;padding:4px;background:#ffffff;border:2px solid #222222;border-radius:13px;color:#111111}
+.face{display:flex;flex-direction:column;border-radius:9px;overflow:hidden;
+background:linear-gradient(180deg,var(--bg1),var(--bg2))}
+.face-top{display:flex;min-height:126px;position:relative}
+.face-left{display:flex;flex:none;padding:6px 0 4px 6px;z-index:2}
+.face-col{display:flex;flex-direction:column;align-items:center;gap:4px;width:34px;flex:none}
+.badge-num{width:34px;height:34px;border-radius:50%;background:var(--badge);color:#111111;
+font-weight:900;font-size:1.3rem;display:flex;align-items:center;justify-content:center;
+border:2px solid rgba(0,0,0,.4);flex:none;line-height:1}
+.badge-num svg{width:22px;height:22px;display:block}
+.face-title{writing-mode:vertical-rl;font-size:.62rem;font-weight:900;letter-spacing:.06em;
+line-height:1.15;color:#ffffff;text-shadow:1px 0 0 rgba(0,0,0,.55),-1px 0 0 rgba(0,0,0,.55),0 1px 0 rgba(0,0,0,.55),0 -1px 0 rgba(0,0,0,.55)}
+.face.sup .face-title{color:#2b2118;text-shadow:none}
+.face-name{writing-mode:vertical-rl;font-family:"Noto Serif TC",serif;font-weight:900;
+font-size:1.6rem;letter-spacing:.1em;line-height:1.15;color:#ffffff;margin-top:34px;padding:2px 5px;
+text-shadow:2px 0 0 #222222,-2px 0 0 #222222,0 2px 0 #222222,0 -2px 0 #222222,2px 2px 3px rgba(0,0,0,.45)}
+.face-art{flex:1 1 auto;min-width:0;position:relative}
+.face-art .art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gender-chip{position:absolute;top:5px;right:5px;z-index:3;background:rgba(0,0,0,.78);color:#ffffff;
+border-radius:999px;padding:1px 8px;font-size:.66rem;font-weight:900;white-space:nowrap}
+.face-effect{display:block;background:rgba(8,8,10,.93);color:#ffffff;padding:7px 9px 8px;
+font-size:.76rem;line-height:1.55;min-height:66px;text-align:left}
+.face-effect .condline{display:block;color:#ffd21f;font-weight:900;margin-bottom:2px}
+.face-effect .byline{display:block;color:#ffd98a;font-size:.68rem;font-weight:700;margin-top:3px}
+.handpanel .hand .pcard{width:152px}
+.centerpanel .table-center .pcard{width:158px}
+.pcard.small{width:112px}
+.pcard.small .face-top{min-height:108px}
+.pcard.small .face-col{width:28px}
+.pcard.small .badge-num{width:28px;height:28px;font-size:1.1rem}
+.pcard.small .badge-num svg{width:18px;height:18px}
+.pcard.small .face-title{font-size:.54rem}
+.pcard.small .face-name{font-size:1.25rem;margin-top:28px}
+.pcard.small .face-effect{font-size:.66rem;min-height:58px;padding:6px 7px 7px}
+.pcard.big{width:min(238px,82vw);margin:0 auto}
+.pcard.big .face-top{min-height:196px}
+.pcard.big .face-col{width:44px}
+.pcard.big .badge-num{width:44px;height:44px;font-size:1.7rem}
+.pcard.big .badge-num svg{width:28px;height:28px}
+.pcard.big .face-title{font-size:.8rem}
+.pcard.big .face-name{font-size:2.15rem;margin-top:44px}
+.pcard.big .face-effect{font-size:.92rem;min-height:84px;padding:10px 12px}
+.pcard.dead .face-art .art{filter:grayscale(.85) brightness(.78)}
+.pcard.dead:after{top:24%;background:rgba(255,255,255,.9);color:#b3261e;border-color:#b3261e;z-index:4}
+.pcard.small.dead:after{top:21%}
+:root[data-theme="dark"] .pcard{background:#ffffff;color:#111111;border-color:#222222}
+:root[data-theme="dark"] .pcard.dead:after{background:rgba(255,255,255,.9);color:#b3261e;border-color:#b3261e}
+.dialog .cardface{margin:4px 0 12px;text-align:center}
+/* 人物提示表改用真牌面 */
+.hint-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.hintcard{min-width:0}
+.hintcard .pcard{width:100%}
+.hintcard .st{display:block;font-size:.78rem;font-weight:900;color:var(--main);margin:0 0 5px;text-align:right}
+.hintcard.out .pcard{opacity:.75}
+/* 設置表 */
+.setup-wrap{margin:10px 0 4px;max-width:560px}
+.setup-table{width:100%;border-collapse:collapse;border:2px solid #b98d4f;background:#ffffff;color:#111111}
+.setup-table th{background:#111111;color:#ffffff;font-weight:900;padding:7px 8px;text-align:center;font-size:.95rem}
+.setup-table td{padding:7px 8px;text-align:center;font-weight:700;border-top:1px solid #d8d8d8}
+.setup-table tbody tr:nth-child(even){background:#ececec}
+.setup-table tbody tr.on{background:#fff0b8;outline:2px solid #b98d4f;outline-offset:-2px}
+.setup-note{line-height:1.7;margin:8px 0 0;font-size:.92rem}
+.setup-star{color:#a31212;font-weight:900}
+:root[data-theme="dark"] .setup-star{color:#ff9a94}
+@media(max-width:640px){
+ .handpanel .hand .pcard{width:calc(50% - 6px)}
+ .handpanel .hand .pcard .face-top{min-height:132px}
+ .handpanel .hand .pcard .face-effect{font-size:.78rem}
+ .centerpanel .table-center .pcard{width:132px}
+ .pcard.small{width:calc(50% - 5px);min-width:0}
+ .hint-grid{grid-template-columns:1fr 1fr}
+ .setup-table th,.setup-table td{padding:6px 4px;font-size:.88rem}}
+@media(orientation:landscape) and (max-height:560px){
+ .handpanel .hand .pcard{width:118px}
+ .handpanel .hand .pcard .face-top{min-height:100px}
+ .handpanel .hand .pcard .face-name{font-size:1.3rem;margin-top:26px}
+ .handpanel .hand .pcard .face-effect{font-size:.68rem;min-height:54px}
+ .centerpanel .table-center .pcard{width:118px}
+ .centerpanel .table-center .pcard .face-top{min-height:100px}}
 </style>
 </head>
 <body>
@@ -365,7 +446,7 @@ background:var(--panel2);color:var(--ink);font:inherit;line-height:1.7;resize:ve
 <div class="toast" id="toast" role="status"></div>
 <div class="overlay" id="cardOverlay" hidden onclick="if(event.target===this)closeCardInfo()">
   <div class="dialog" role="dialog" aria-labelledby="cardInfoTitle">
-    <h3 id="cardInfoTitle"></h3><p id="cardInfoMeta" style="font-weight:900"></p>
+    <h3 id="cardInfoTitle"></h3><div class="cardface" id="cardInfoFace"></div><p id="cardInfoMeta" style="font-weight:900"></p>
     <p id="cardInfoDesc"></p>
     <div class="row"><button type="button" class="btn primary" onclick="closeCardInfo()">關閉</button></div>
   </div>
@@ -383,43 +464,61 @@ background:var(--panel2);color:var(--ink);font:inherit;line-height:1.7;resize:ve
 "use strict";
 /* ================= 卡牌資料 ================= */
 var FAMILY=[
- {type:"F1",num:1,name:"彌吉",gender:"M",cloth:"#5b4a8a",hair:"short",
-  desc:"所有人同時從左邊玩家隨機抽1張，你多抽1張（共2張）。"},
- {type:"F2",num:2,name:"富士子",gender:"F",cloth:"#9c2b2e",hair:"bun",
-  desc:"除你外手中有女性卡者舉手，你選一人，他給你1張女性手牌。"},
- {type:"F3",num:3,name:"鷹男",gender:"M",cloth:"#2e5f6f",hair:"slick",
-  desc:"從另外兩名玩家各隨機抽1張查看後歸還。"},
- {type:"F4",num:4,name:"茄男",gender:"M",cloth:"#6a3d8f",hair:"part",
-  desc:"選一名玩家，他挑2張手牌給你，你留1張、歸還1張。"},
- {type:"F5",num:5,name:"松子",gender:"F",cloth:"#2e6f4e",hair:"long",
-  desc:"所有人同時傳1張給右邊，左邊玩家多傳1張給你（共2張）。"},
- {type:"F6",num:6,name:"竹男",gender:"M",cloth:"#7a5a21",hair:"short",
-  desc:"除你外手中有2張相同卡者舉手，你選一人，他把其中1張給你。"},
- {type:"F7",num:7,name:"梅子",gender:"F",cloth:"#b35c7a",hair:"bob",
-  desc:"從一名玩家隨機抽1張加入手牌，再指定自己以外一人為下一位行動玩家。"},
- {type:"F8",num:8,name:"千代",gender:"F",cloth:"#44557a",hair:"bun",
-  desc:"查看一名玩家1張手牌，之後可立即宣告犯人（不強制）。"}];
+ {type:"F1",num:1,name:"彌吉",title:"開始癡呆的老爸",gender:"M",cloth:"#6b4226",hair:"bald",hairCol:"#e8e2d4",
+  bg1:"#e0aa22",bg2:"#b97f10",badge:"#ffd21f",
+  desc:"所有玩家同時抽左邊玩家1張手牌，你多抽1張（就是你抽左邊玩家2張的意思）。"},
+ {type:"F2",num:2,name:"富士子",title:"霸道的長女",gender:"F",cloth:"#f0ead8",hair:"bun",hairCol:"#4a2c1a",
+  bg1:"#4a6fa5",bg2:"#2e4a73",badge:"#35a7e8",
+  desc:"除了你之外，有女性手牌的玩家舉手。你選擇其中一人，他要給你1張女性手牌。"},
+ {type:"F3",num:3,name:"鷹男",title:"氣度狹小的長男",gender:"M",cloth:"#c98a4b",hair:"slick",hairCol:"#3a2415",
+  bg1:"#c96a2c",bg2:"#9c4a1a",badge:"#f28c28",
+  desc:"抽另外2個玩家各1張手牌來看，看完歸還。"},
+ {type:"F4",num:4,name:"茄男",title:"依賴他人的次男",gender:"M",cloth:"#6a5a72",hair:"messy",hairCol:"#7a3b2e",
+  bg1:"#8e2a7a",bg2:"#5e1a52",badge:"#b565d8",
+  desc:"選1個玩家，他選2張手牌給你，你看過留下1張、歸還1張。"},
+ {type:"F5",num:5,name:"松子",title:"手腕高明的後母",gender:"F",cloth:"#b02a30",hair:"long",hairCol:"#4a2c1a",
+  bg1:"#c22e2e",bg2:"#8e1a1a",badge:"#e8452c",
+  desc:"所有玩家同時傳1張手牌給右邊玩家，傳牌給你的玩家要多傳1張（就是你左邊玩家要給你2張的意思）。"},
+ {type:"F6",num:6,name:"竹男",title:"精明的三男",gender:"M",cloth:"#2e6f4e",hair:"part",hairCol:"#5a2e1a",
+  bg1:"#3d7a3a",bg2:"#26501f",badge:"#37b24d",
+  desc:"除了你之外，手上有2張相同手牌的玩家舉手。選其中1個玩家，他得要給你其中1張。"},
+ {type:"F7",num:7,name:"梅子",title:"妄想癖的次女",gender:"F",cloth:"#d97b9c",hair:"bob",hairCol:"#4a2c1a",
+  bg1:"#d6336c",bg2:"#a61e4d",badge:"#f278b8",
+  desc:"抽一個玩家1張手牌，再指定自己以外的一個玩家作為下一個行動的玩家。"},
+ {type:"F8",num:8,name:"千代",title:"謎一般的長媳",gender:"F",cloth:"#7a4a3a",hair:"beret",hairCol:"#2e2018",
+  bg1:"#a05a44",bg2:"#6d3a2a",badge:"#9a938e",
+  desc:"查看一個玩家1張手牌，然後可以宣告犯人（不強制）。"}];
 var SUPPORT=[
- {type:"S1",name:"家庭教師",gender:"F",bolt:false,cond:3,cloth:"#7a4a6e",hair:"bob",
-  desc:"手牌≤3才能打出。從一名玩家隨機抽1張，立即打出使用其能力。"},
- {type:"S2",name:"家庭醫生",gender:"F",bolt:false,cond:0,cloth:"#cfc4ae",hair:"long",
-  desc:"下一位玩家回合必須打出2張牌（1張執行能力、另1張白打）。"},
- {type:"S3",name:"靈能者",gender:"F",bolt:false,cond:0,cloth:"#3d2b5c",hair:"long",
-  desc:"選一名被害者，使用他的能力。"},
- {type:"S4",name:"神父",gender:"M",bolt:false,cond:0,cloth:"#2b2b33",hair:"slick",
-  desc:"選左邊或右邊一名玩家，交換全部手牌。"},
- {type:"S5",name:"警部",gender:"M",bolt:false,cond:2,cloth:"#31456b",hair:"cap",
-  desc:"手牌≤2才能打出。查看一名玩家全部手牌。"},
- {type:"S6",name:"司機",gender:"M",bolt:true,cond:3,cloth:"#4a4a52",hair:"cap",
-  desc:"手牌≤3才能打出。所有人同時把全部手牌傳給右邊玩家。"},
- {type:"S7",name:"女傭",gender:"F",bolt:true,cond:0,cloth:"#8a8f98",hair:"bun",
-  desc:"執行前一個被打出角色的能力。"},
- {type:"S8",name:"門衛",gender:"M",bolt:true,cond:0,cloth:"#5c4a33",hair:"cap",
-  desc:"從場上已打出的非被害者牌中挑2張加入手牌。"},
- {type:"S9",name:"會計師",gender:"M",bolt:true,cond:0,cloth:"#33513f",hair:"part",
-  desc:"除你外玩家依序報出手牌數字總和（家人用編號、配角算0）。"},
- {type:"S10",name:"記者",gender:"F",bolt:true,cond:2,cloth:"#a85b2a",hair:"bob",
-  desc:"手牌≤2才能打出。選另一名玩家，他必須立即宣告犯人：猜對他獲勝，猜錯他淘汰且手牌全給你。"}];
+ {type:"S1",name:"教師",title:"自稱天然呆的",gender:"F",bolt:false,cond:3,cloth:"#222228",hair:"bob",hairCol:"#4a2c1a",
+  bg1:"#efe6da",bg2:"#d9c9b8",badge:"#111111",
+  desc:"抽一個玩家1張手牌，立刻打出使用能力。"},
+ {type:"S2",name:"醫生",title:"艷麗的",gender:"F",bolt:false,cond:0,condLabel:"效果對象：下一家",cloth:"#f4f4f4",hair:"long",hairCol:"#8a4a2a",
+  bg1:"#efe6da",bg2:"#d9c9b8",badge:"#111111",
+  desc:"該玩家必須打出2張手牌，但只有1張執行能力（另1張浪費掉）。"},
+ {type:"S3",name:"靈能者",title:"非常奇怪的",gender:"F",bolt:false,cond:0,cloth:"#8a4a5a",hair:"long",hairCol:"#8e2a2a",
+  bg1:"#efe6da",bg2:"#d9c9b8",badge:"#111111",
+  desc:"選一個被害者，使用他的能力。"},
+ {type:"S4",name:"神父",title:"沒有秘密的",gender:"M",bolt:false,cond:3,cloth:"#1c1c22",hair:"slick",hairCol:"#2e2018",
+  bg1:"#efe6da",bg2:"#d9c9b8",badge:"#111111",
+  desc:"選擇自己左邊或右邊一個玩家，跟他交換所有手牌。"},
+ {type:"S5",name:"警部",title:"最後關頭可能出錯的",gender:"M",bolt:false,cond:2,cloth:"#8a6a3a",hair:"part",hairCol:"#2e2018",
+  bg1:"#efe6da",bg2:"#d9c9b8",badge:"#111111",
+  desc:"看一個玩家所有手牌。"},
+ {type:"S6",name:"司機",title:"說溜嘴的",gender:"M",bolt:true,cond:3,cloth:"#2a3350",hair:"slick",hairCol:"#1c1c1c",
+  bg1:"#efe6da",bg2:"#d9c9b8",badge:"#111111",
+  desc:"所有玩家同時把所有手牌傳給右邊玩家。"},
+ {type:"S7",name:"家政婦",title:"在一旁看的",gender:"F",bolt:true,cond:0,cloth:"#cfd4d8",hair:"bun",hairCol:"#4a2c1a",
+  bg1:"#efe6da",bg2:"#d9c9b8",badge:"#111111",
+  desc:"執行前一個角色的能力。"},
+ {type:"S8",name:"守衛",title:"運氣不好的",gender:"M",bolt:true,cond:0,cloth:"#cfd4d8",hair:"cap",capCol:"#6d2b3a",hairCol:"#2e2018",
+  bg1:"#efe6da",bg2:"#d9c9b8",badge:"#111111",
+  desc:"從場上已經打出的牌中，挑2張非被害者入手。"},
+ {type:"S9",name:"會計師",title:"衣著專業的",gender:"F",bolt:true,cond:0,cloth:"#a88a68",hair:"long",hairCol:"#3a2415",
+  bg1:"#efe6da",bg2:"#d9c9b8",badge:"#111111",
+  desc:"除了你以外的玩家，依序報出手牌數字加總值（沒數字的牌就是0）。"},
+ {type:"S10",name:"記者",title:"知道太多的",gender:"M",bolt:true,cond:2,cloth:"#5a6a72",hair:"messy",hairCol:"#2e2018",
+  bg1:"#efe6da",bg2:"#d9c9b8",badge:"#111111",
+  desc:"選另外一個玩家，他必須立刻宣告犯人。成功的話他就獲勝；若失敗的話，他的手牌要給你。"}];
 var CARD={};
 FAMILY.forEach(function(c){c.kind="family";CARD[c.type]=c;});
 SUPPORT.forEach(function(c){c.kind="support";CARD[c.type]=c;});
@@ -445,6 +544,9 @@ function randOf(a){return a[Math.floor(Math.random()*a.length)];}
 function cardName(type){var c=CARD[type];
   return c.kind==="family"?(c.num+"號・"+c.name):c.name;}
 function genderTxt(g){return g==="F"?"女":"男";}
+function fullDesc(c){return (c.cond?("手牌≤"+c.cond+"張才能打出。"):"")+
+  (c.condLabel?(c.condLabel+"。"):"")+c.desc;}
+function fullName(c){return (c.title||"")+c.name;}
 function supportCount(settings){
   var n=settings.playerCount;
   if(n===3)return 1;
@@ -722,7 +824,7 @@ function startTurn(idx,forcedUid){
   G.turn={seatId:p.seatId,forcedUid:forcedUid||null,
     double:!!G.doctorNext,playCount:0};
   G.doctorNext=false;
-  if(G.turn.double)log(G,"家庭醫生的指示："+p.name+" 本回合必須打出2張牌。");
+  if(G.turn.double)log(G,"醫生的指示："+p.name+" 本回合必須打出2張牌。");
   captureStable();}
 function backToLobby(){
   var G=host;if(!G)return;
@@ -1033,10 +1135,10 @@ function executeAbility(type,actorId,ctx,done){
         broadcast();maybeAccuse();
       },function(){return randOf(ts8).seatId;});
     break;}
-  case "S1": { /* 家庭教師：抽1立即打出 */
+  case "S1": { /* 教師：抽1立即打出 */
     var ts1=others.filter(function(p){return p.hand.length;});
     if(!ts1.length){done();break;}
-    askChoice(actorId,"家庭教師的效果：選一名玩家，隨機抽他1張立即打出。",
+    askChoice(actorId,"教師的效果：選一名玩家，隨機抽他1張立即打出。",
       playerOptions(G,ts1),function(sid){
         var from=playerById(G,sid),c=takeRandom(from);
         if(!c){done();return;}
@@ -1046,9 +1148,9 @@ function executeAbility(type,actorId,ctx,done){
         playCard(actorId,c.uid,{},done);
       },function(){return randOf(ts1).seatId;});
     break;}
-  case "S2": /* 家庭醫生 */
+  case "S2": /* 醫生 */
     G.doctorNext=true;
-    log(G,"家庭醫生指示：下一位玩家回合必須打出2張牌。");
+    log(G,"醫生指示：下一位玩家回合必須打出2張牌。");
     broadcast();done();break;
   case "S3": { /* 靈能者：選被害者用能力 */
     var seenT={},victims=[];
@@ -1101,20 +1203,20 @@ function executeAbility(type,actorId,ctx,done){
     clearPeekMem(G);
     log(G,"司機發車：所有人同時把全部手牌傳給右邊玩家。");
     broadcast();done();break;}
-  case "S7": { /* 女傭：執行前一個被打出角色的能力 */
+  case "S7": { /* 家政婦：執行前一個被打出角色的能力 */
     var prevType=ctx.prevType;
     if(!prevType||prevType==="S7"){
-      log(G,"女傭前面沒有可執行的能力。");broadcast();done();break;}
+      log(G,"家政婦前面沒有可執行的能力。");broadcast();done();break;}
     log(G,actor.name+" 執行前一位「"+cardName(prevType)+"」的能力。");
     broadcast();
     executeAbility(prevType,actorId,{depth:ctx.depth+1,prevType:ctx.prevType},done);
     break;}
-  case "S8": { /* 門衛：挑2張非被害者加入手牌 */
+  case "S8": { /* 守衛：挑2張非被害者加入手牌 */
     var pool=G.played.filter(function(e){return !e.victim;});
     var take8=function(left){
       var cur=G.played.filter(function(e){return !e.victim;});
       if(left<=0||!cur.length){refreshVictims(G);broadcast();done();return;}
-      askPlayedPick(actorId,"門衛的效果：從場上非被害者牌挑1張加入手牌（還可挑 "+left+" 張）。",
+      askPlayedPick(actorId,"守衛的效果：從場上非被害者牌挑1張加入手牌（還可挑 "+left+" 張）。",
         cur.map(function(e){return e.uid;}),function(uid){
           var i=G.played.findIndex(function(e){return e.uid===uid;});
           if(i>=0){var e=G.played.splice(i,1)[0];
@@ -1396,7 +1498,7 @@ function botStep(token){
           return pend.pickUids.indexOf(c.uid)>=0;});
         if(cards.length)v=botGiveUid(actor,cards);
       }else if(pend.pickPlayed){
-        /* 門衛挑牌：優先拿能排除嫌疑或有情報價值的牌 */
+        /* 守衛挑牌：優先拿能排除嫌疑或有情報價值的牌 */
         var accounted=botAccounted(actor,true,true);
         var entries=G.played.filter(function(e){
           return pend.pickPlayed.indexOf(e.uid)>=0;});
@@ -1646,54 +1748,92 @@ function leaveToHome(keepError){
 /* ================= 人物卡繪製（原創昭和風剪影） ================= */
 function portraitSvg(c){
   var skin=c.gender==="F"?"#f2c9a4":"#e8b48c";
-  var hairCol="#2e2018";
-  var bg1=c.kind==="family"?"#f7dfae":"#dfe4ee",bg2=c.cloth;
+  var hairCol=c.hairCol||"#2e2018";
   var hair="";
-  if(c.hair==="bun")hair='<circle cx="50" cy="18" r="8" fill="'+hairCol+'"/>'+
-    '<path d="M32 42 Q32 20 50 20 Q68 20 68 42 Q68 30 50 29 Q32 30 32 42Z" fill="'+hairCol+'"/>';
-  else if(c.hair==="long")hair='<path d="M30 78 L30 40 Q30 18 50 18 Q70 18 70 40 L70 78 L60 78 L60 44 Q60 30 50 30 Q40 30 40 44 L40 78Z" fill="'+hairCol+'"/>';
-  else if(c.hair==="bob")hair='<path d="M31 62 L31 40 Q31 18 50 18 Q69 18 69 40 L69 62 L59 62 L59 42 Q59 30 50 30 Q41 30 41 42 L41 62Z" fill="'+hairCol+'"/>';
-  else if(c.hair==="cap")hair='<path d="M31 36 Q33 19 50 19 Q67 19 69 36Z" fill="'+c.cloth+'"/>'+
-    '<rect x="28" y="34" width="44" height="5" rx="2.5" fill="#241a12"/>';
-  else if(c.hair==="slick")hair='<path d="M32 40 Q33 19 52 19 Q68 20 68 38 Q60 27 46 28 Q34 29 32 40Z" fill="'+hairCol+'"/>';
-  else if(c.hair==="part")hair='<path d="M32 42 Q32 20 50 20 Q68 20 68 42 Q64 28 50 28 L50 24 Q36 26 32 42Z" fill="'+hairCol+'"/>';
-  else hair='<path d="M32 42 Q32 20 50 20 Q68 20 68 42 Q66 29 50 29 Q34 29 32 42Z" fill="'+hairCol+'"/>';
+  if(c.hair==="bun")hair='<circle cx="48" cy="23" r="8" fill="'+hairCol+'"/>'+
+    '<path d="M31 47 Q31 26 48 26 Q65 26 65 47 Q64 40 48 39 Q32 40 31 47Z" fill="'+hairCol+'"/>';
+  else if(c.hair==="long")hair='<path d="M29 98 L29 45 Q29 24 48 24 Q67 24 67 45 L67 98 L58 98 L58 49 Q57 40 48 39 Q39 40 38 49 L38 98Z" fill="'+hairCol+'"/>';
+  else if(c.hair==="bob")hair='<path d="M30 76 L30 45 Q30 24 48 24 Q66 24 66 45 L66 76 L57 76 L57 48 Q56 40 48 39 Q40 40 39 48 L39 76Z" fill="'+hairCol+'"/>';
+  else if(c.hair==="cap")hair='<path d="M30 41 Q32 24 48 24 Q64 24 66 41Z" fill="'+(c.capCol||"#333333")+'"/>'+
+    '<rect x="27" y="39" width="42" height="5" rx="2.5" fill="#241a12"/>'+
+    '<circle cx="48" cy="31" r="3.2" fill="#c9a24d"/>';
+  else if(c.hair==="bald")hair='<path d="M31 50 Q30 34 40 29 Q33 38 34 50Z" fill="'+hairCol+'"/>'+
+    '<path d="M65 50 Q66 34 56 29 Q63 38 62 50Z" fill="'+hairCol+'"/>'+
+    '<ellipse cx="43" cy="32" rx="7" ry="3.4" fill="#ffffff" opacity=".45"/>';
+  else if(c.hair==="beret")hair='<path d="M30 80 L30 46 Q30 26 48 26 Q66 26 66 46 L66 80 L58 80 L58 49 Q57 40 48 39 Q39 40 38 49 L38 80Z" fill="'+hairCol+'"/>'+
+    '<ellipse cx="53" cy="27" rx="20" ry="8" fill="#6d2b2b" transform="rotate(-8 53 27)"/>'+
+    '<circle cx="60" cy="19" r="3" fill="#e8e2d4"/>';
+  else if(c.hair==="messy")hair='<path d="M31 48 L33 30 L40 36 L44 25 L50 34 L57 24 L60 35 L66 31 L65 48 Q62 41 48 40 Q34 41 31 48Z" fill="'+hairCol+'"/>';
+  else if(c.hair==="slick")hair='<path d="M31 46 Q32 25 50 25 Q66 26 65 44 Q58 38 44 39 Q33 40 31 46Z" fill="'+hairCol+'"/>';
+  else if(c.hair==="part")hair='<path d="M31 47 Q31 25 48 25 Q65 25 65 47 Q61 39 48 39 L48 34 Q35 36 31 47Z" fill="'+hairCol+'"/>';
+  else hair='<path d="M31 47 Q31 25 48 25 Q65 25 65 47 Q63 40 48 39 Q33 40 31 47Z" fill="'+hairCol+'"/>';
   var extra="";
-  if(c.type==="S5"||c.type==="S9")extra='<circle cx="43" cy="44" r="5.5" fill="none" stroke="#33241a" stroke-width="1.6"/>'+
-    '<circle cx="57" cy="44" r="5.5" fill="none" stroke="#33241a" stroke-width="1.6"/>'+
-    '<line x1="48.5" y1="44" x2="51.5" y2="44" stroke="#33241a" stroke-width="1.6"/>';
-  if(c.type==="S4")extra='<rect x="47" y="66" width="6" height="14" fill="#e8e2d4"/>';
-  if(c.type==="S7")extra='<path d="M36 26 Q50 14 64 26 L64 31 Q50 21 36 31Z" fill="#fff8ec"/>';
-  if(c.type==="S3")extra='<circle cx="50" cy="74" r="5" fill="#c9a24d"/>';
-  if(c.type==="F1"||c.type==="F6")extra='<path d="M42 56 Q50 60 58 56 L58 60 Q50 63 42 60Z" fill="'+hairCol+'"/>';
-  return '<svg class="art" viewBox="0 0 100 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
-   '<defs><linearGradient id="g'+c.type+'" x1="0" y1="0" x2="0" y2="1">'+
-   '<stop offset="0" stop-color="'+bg1+'"/><stop offset="1" stop-color="'+bg2+'"/></linearGradient></defs>'+
-   '<rect width="100" height="92" fill="url(#g'+c.type+')"/>'+
-   '<circle cx="82" cy="16" r="11" fill="#f4a259" opacity=".65"/>'+
-   '<path d="M14 92 Q18 66 50 66 Q82 66 86 92Z" fill="'+c.cloth+'"/>'+
-   '<path d="M42 67 L50 78 L58 67 L54 65 L50 71 L46 65Z" fill="#fff8ec"/>'+
-   '<rect x="44" y="56" width="12" height="12" rx="4" fill="'+skin+'"/>'+
-   '<ellipse cx="50" cy="43" rx="16" ry="18" fill="'+skin+'"/>'+hair+
-   '<circle cx="44" cy="45" r="1.7" fill="#33241a"/><circle cx="56" cy="45" r="1.7" fill="#33241a"/>'+
-   '<path d="M45 54 Q50 57 55 54" fill="none" stroke="#9c5a4a" stroke-width="1.8" stroke-linecap="round"/>'+
+  if(["F1","F6","F7","S1","S5","S7","S9"].indexOf(c.type)>=0)
+    extra+='<circle cx="41" cy="49" r="5.6" fill="none" stroke="#33241a" stroke-width="1.7"/>'+
+    '<circle cx="55" cy="49" r="5.6" fill="none" stroke="#33241a" stroke-width="1.7"/>'+
+    '<line x1="46.6" y1="49" x2="49.4" y2="49" stroke="#33241a" stroke-width="1.7"/>';
+  if(c.type==="F1"||c.type==="S5")
+    extra+='<path d="M39 60 Q48 65 57 60 L57 65 Q48 69 39 65Z" fill="'+(c.type==="F1"?"#e8e2d4":"#2e2018")+'"/>';
+  if(c.type==="F4")extra+='<rect x="52" y="34" width="13" height="6" rx="2" fill="#f4ead8" transform="rotate(18 58 37)"/>';
+  if(c.type==="S2")extra+='<path d="M40 82 Q40 100 52 100 Q62 100 62 90" fill="none" stroke="#44557a" stroke-width="2.6"/>'+
+    '<circle cx="62" cy="86" r="4.4" fill="#9aa7bd" stroke="#44557a" stroke-width="1.6"/>';
+  if(c.type==="S3")extra+='<circle cx="48" cy="84" r="5.5" fill="#c9a24d"/>'+
+    '<path d="M38 74 Q48 82 58 74" fill="none" stroke="#33241a" stroke-width="2.4"/>';
+  if(c.type==="S4")extra+='<rect x="44.5" y="76" width="7" height="16" fill="#f4f0e6"/>';
+  if(c.type==="S6"||c.type==="S5"||c.type==="S1")
+    extra+='<path d="M48 84 L45 92 L48 108 L51 92Z" fill="'+(c.type==="S6"?"#a31212":"#44557a")+'"/>';
+  if(c.type==="S7")extra+='<path d="M34 88 L62 88 L66 120 L30 120Z" fill="#f7f3ea"/>';
+  if(c.type==="S10")extra+='<path d="M18 92 L78 92 M16 106 L80 106 M34 78 L30 120 M62 78 L66 120" stroke="#37424a" stroke-width="2.4" opacity=".55"/>';
+  if(c.type==="F2")extra+='<path d="M36 78 L60 96 L64 90 L42 74Z" fill="#8a2b3a"/>';
+  return '<svg class="art" viewBox="0 0 90 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
+   '<circle cx="76" cy="20" r="13" fill="#ffffff" opacity=".22"/>'+
+   '<circle cx="12" cy="104" r="16" fill="#000000" opacity=".10"/>'+
+   '<path d="M12 120 Q16 84 48 82 Q80 84 84 120Z" fill="'+c.cloth+'"/>'+
+   '<path d="M39 83 L48 95 L57 83 L52 80 L48 87 L44 80Z" fill="#fff8ec"/>'+
+   '<rect x="42" y="64" width="12" height="14" rx="4" fill="'+skin+'"/>'+
+   '<ellipse cx="48" cy="48" rx="16.5" ry="19" fill="'+skin+'"/>'+hair+
+   '<circle cx="42" cy="50" r="1.8" fill="#33241a"/><circle cx="54" cy="50" r="1.8" fill="#33241a"/>'+
+   '<path d="M43 60 Q48 63.5 53 60" fill="none" stroke="#9c5a4a" stroke-width="1.9" stroke-linecap="round"/>'+
    extra+'</svg>';}
+function badgeHtml(c){
+  if(c.kind==="family")return '<span class="badge-num">'+c.num+'</span>';
+  if(c.bolt)return '<span class="badge-num icon" title="打出即成為被害者">'+
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 L4.5 13.5 L10.5 13.5 L8.5 22 L19.5 9.5 L13 9.5Z" fill="#ffd21f"/></svg></span>';
+  return '<span class="badge-num icon" title="打出不成為被害者">'+
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3.2" fill="#ffffff"/>'+
+    '<path d="M12 9 L12 15 M7.5 11.5 L16.5 11.5 M12 15 L8.5 21 M12 15 L15.5 21" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></span>';}
 function cardHtml(type,opts){
   opts=opts||{};
   var c=CARD[type];
-  var cls="pcard"+(opts.small?" small":"")+(opts.dead?" dead":"")+
+  var cls="pcard"+(opts.small?" small":"")+(opts.big?" big":"")+(opts.dead?" dead":"")+
     (opts.pickable?" pickable":"")+(opts.selected?" selected":"");
-  var inner=(c.bolt?'<span class="bolt">⚡被害者</span>':'')+
-    (c.cond?'<span class="cond">手牌≤'+c.cond+'</span>':'')+
-    portraitSvg(c)+
-    '<span class="body"><span class="nm">'+esc(cardName(type))+'</span>'+
-    '<span class="meta2">'+(c.kind==="family"?"家人":"配角")+"・"+genderTxt(c.gender)+
-    (opts.byName?"・"+esc(opts.byName)+"打出":"")+'</span>'+
-    '<span class="desc">'+esc(c.desc)+'</span></span>';
+  var condLine=c.cond?'<span class="condline">【打出條件：手牌≤'+c.cond+'張】</span>':
+    (c.condLabel?'<span class="condline">【'+esc(c.condLabel)+'】</span>':"");
+  var chip='<span class="gender-chip">'+(opts.small?genderTxt(c.gender):
+    (c.kind==="family"?"家人":"配角")+"・"+genderTxt(c.gender)+(c.bolt?"・⚡被害者":""))+'</span>';
+  var inner='<span class="face'+(c.kind==="support"?" sup":"")+
+    '" style="--bg1:'+c.bg1+';--bg2:'+c.bg2+';--badge:'+c.badge+'">'+
+    '<span class="face-top"><span class="face-left"><span class="face-col">'+
+    badgeHtml(c)+'<span class="face-title">'+esc(c.title||"")+'</span></span>'+
+    '<span class="face-name">'+esc(c.name)+'</span></span>'+
+    '<span class="face-art">'+portraitSvg(c)+chip+'</span></span>'+
+    '<span class="face-effect">'+condLine+esc(c.desc)+
+    (opts.byName?'<span class="byline">'+esc(opts.byName)+'打出</span>':"")+
+    '</span></span>';
+  var label=fullName(c)+"。"+fullDesc(c);
   if(opts.onclick)
     return '<button type="button" class="'+cls+'" onclick="'+opts.onclick+'"'+
-      (opts.disabled?" disabled":"")+' aria-label="'+esc(cardName(type))+'">'+inner+'</button>';
-  return '<div class="'+cls+'">'+inner+'</div>';}
+      (opts.disabled?" disabled":"")+' aria-label="'+esc(label)+'">'+inner+'</button>';
+  return '<div class="'+cls+'" role="img" aria-label="'+esc(label)+'">'+inner+'</div>';}
+function setupTableHtml(current){
+  var rows=[[3,"1張","5張"],[4,"2張（或6張）","4張（或5張）"],[5,"6張","4張"],[6,"10張全部","4張"]];
+  return '<div class="setup-wrap"><table class="setup-table"><thead><tr>'+
+   '<th>遊玩人數</th><th>加入配角卡</th><th>每人手牌</th></tr></thead><tbody>'+
+   rows.map(function(r){
+     return '<tr'+(current===r[0]?' class="on"':"")+'><td>'+r[0]+'人</td><td>'+r[1]+
+       '</td><td>'+r[2]+'</td></tr>';}).join("")+
+   '</tbody></table><p class="setup-note">14張福澤家族牌（剩下的6張＋另一組1–8號）依上表隨機抽加入配角卡，'+
+   '洗牌後平均發給所有玩家。<span class="setup-star">＊4人局可加入2張或6張配角（房主選）。</span></p></div>';}
 
 /* ================= 畫面：首頁／準備室 ================= */
 function botLevelSegHtml(current,onclickFn){
@@ -1755,26 +1895,27 @@ function uiCopyCode(){copyText(client.code,"已複製房間碼 "+client.code);}
 function uiCopyLink(){copyText(inviteLink(),"已複製邀請連結");}
 function uiCardInfo(type){
   var c=CARD[type];if(!c)return;
-  document.getElementById("cardInfoTitle").textContent=cardName(type);
+  document.getElementById("cardInfoTitle").textContent=fullName(c);
   document.getElementById("cardInfoMeta").textContent=
     (c.kind==="family"?"家人卡（共2張，犯人在家人之中）":"配角卡（共1張）")+
     "・"+genderTxt(c.gender)+(c.bolt?"・⚡打出即成為被害者":"")+
     (c.cond?"・手牌≤"+c.cond+"才能打出":"");
-  document.getElementById("cardInfoDesc").textContent=c.desc;
+  document.getElementById("cardInfoFace").innerHTML=cardHtml(type,{big:true});
+  document.getElementById("cardInfoDesc").textContent=fullDesc(c);
   document.getElementById("cardOverlay").hidden=false;}
 function closeCardInfo(){document.getElementById("cardOverlay").hidden=true;}
 function rulesHtml(){
   var fam=FAMILY.map(function(c){
-    return '<li><b>'+cardName(c.type)+'（'+genderTxt(c.gender)+'）</b>：'+c.desc+'</li>';}).join("");
+    return '<li><b>'+cardName(c.type)+'（'+c.title+'，'+genderTxt(c.gender)+'）</b>：'+fullDesc(c)+'</li>';}).join("");
   var sup=SUPPORT.map(function(c){
-    return '<li><b>'+c.name+'（'+genderTxt(c.gender)+(c.bolt?"，⚡打出即被害者":"")+'）</b>：'+c.desc+'</li>';}).join("");
+    return '<li><b>'+fullName(c)+'（'+genderTxt(c.gender)+(c.bolt?"，⚡打出即被害者":"，打出不成為被害者")+'）</b>：'+fullDesc(c)+'</li>';}).join("");
   return '<details class="rules card"><summary>遊戲規則</summary><ul>'+
   '<li><b>背景</b>：福澤家宅邸家族密會隔天發現一具屍體，所有家人都有不在場證明。你是受邀偵探，比其他人更快找出真正的犯人。3～6 人，約 10～20 分鐘。</li>'+
   '<li><b>配件</b>：家人卡 8 種各 2 張（共 16 張），配角卡 10 種各 1 張。犯人一定是家人之一。</li>'+
-  '<li><b>設置</b>：家人 1～8 號各取 1 張洗牌，抽 1 張攤開是<b>第一位被害者</b>，抽 1 張蓋著是<b>犯人</b>。剩 14 張家人加入配角洗牌平均發完（3 人配角 1 張、每人 5 張；4 人配角 2 張每人 4 張，或配角 6 張每人 5 張，房主可選；5 人配角 6 張每人 4 張；6 人配角 10 張每人 4 張），沒有牌庫。</li>'+
+  '<li><b>設置</b>：家人 1～8 號各取 1 張洗牌，抽 1 張攤開是<b>第一位被害者</b>，抽 1 張蓋著是<b>犯人</b>。剩下的 6 張加上另一組 1–8 號共 14 張福澤家族牌，依下表隨機抽加入配角卡，洗牌後平均發給所有玩家，沒有牌庫。</li>'+setupTableHtml(null)+
   '<li><b>起始</b>：持有與第一位被害者相同家人卡的玩家先開始，必須先打出該卡執行效果，之後順時針輪流。</li>'+
   '<li><b>回合三選一</b>：①<b>情報交換</b>——與右邊玩家雙方各選 1 張手牌同時交換。②<b>事件發生</b>——打出 1 張手牌執行效果，能執行就要執行；有手牌數條件的配角未滿足時不能打出。③<b>宣告犯人</b>——說出一名家人並私下查看犯人卡，猜對立即獲勝，猜錯淘汰且全部手牌給右邊存活玩家。</li>'+
-  '<li><b>被害者</b>：家人兩張都打出＝被害者（絕非犯人）；左上角有 ⚡ 的配角打出即被害者；無 ⚡ 的配角打出不成為被害者。場上打出牌分被害者區／非被害者區公開。</li>'+
+  '<li><b>被害者</b>：家人兩張都打出＝被害者（絕非犯人）；左上角黑圓是閃電圖示的配角打出即被害者；黑圓是站立人物圖示的配角打出不成為被害者。場上打出牌分被害者區／非被害者區公開。</li>'+
   '<li><b>機器人難度與速度</b>：開房或單人測試時可選難度簡單／中等／困難／專家（預設中等）與出牌速度慢／中／快（預設中），全房機器人共用，準備室中房主可改（會重置準備）。全真人對局不顯示機器人難度。簡單常隨機行動與太早亂猜；困難與專家會仔細排除嫌疑、挑選打牌與宣告時機。機器人只用公開資訊、自己手牌與合法查看過的牌推理，不會偷看犯人蓋牌或他人手牌。</li>'+
   '<li><b>連線與接手</b>：切到背景或換分頁不會被判定斷線，回來會自動同步。房主斷線或離開時，其他玩家不會被迫退出——由最早加入的在線真人自動接手房主、遊戲繼續（若正好在某張牌效果處理中，會回到該回合開始）。下一局會清除上一局的私下紀錄。</li>'+
   '<li><b>淘汰與勝負</b>：行動結束後手牌 0 張者淘汰；猜錯淘汰；猜對者獲勝；全員淘汰則犯人獲勝（最後一人也要親自猜中，沒有自動獲勝）。</li>'+
@@ -1818,7 +1959,7 @@ function renderHome(){
     '<label class="fld" for="nameInput">你的名字</label>'+
     '<input type="text" id="nameInput" maxlength="12" placeholder="例如：阿明" value="'+esc(h.name)+'" oninput="client.home.name=this.value">'+
     '<label class="fld">總人數（快速單人測試用；開房間可在準備室再調整）</label>'+
-    '<div class="seg">'+seg+'</div>'+
+    '<div class="seg">'+seg+'</div>'+setupTableHtml(h.count)+
     '<label class="fld">機器人難度（單人測試與開房間都適用）</label>'+
     botLevelSegHtml(h.botLevel,"uiHomeBotLevel")+
     '<label class="fld">機器人出牌速度</label>'+
@@ -1893,7 +2034,7 @@ function renderLobby(){
       var seg=[3,4,5,6].map(function(n){
         return '<button type="button" class="'+(v.settings.playerCount===n?"on":"")+
         '" onclick="uiSettings({playerCount:'+n+'})">'+n+' 人</button>';}).join("");
-      html+='<label class="fld">總人數</label><div class="seg">'+seg+'</div>'+
+      html+='<label class="fld">總人數</label><div class="seg">'+seg+'</div>'+setupTableHtml(v.settings.playerCount)+
        '<label class="fld">機器人補位</label><div class="row">'+
        '<span class="stepper"><button type="button" aria-label="減少機器人" onclick="uiSettings({botCount:'+(v.settings.botCount-1)+'})">−</button>'+
        '<span class="n">'+v.settings.botCount+'</span>'+
@@ -1919,7 +2060,7 @@ function renderLobby(){
        ' 位</b>'+(v.settings.botCount>0?'（難度：'+botLevelLabel(v.settings.botLevel)+
        '・速度：'+botSpeedLabel(v.settings.botSpeed)+'）':'')+'，真人座位 <b>'+slots+' 位</b>。</p>'+
        '<p class="note">'+(v.settings.botCount>0?BOT_LEVELS[v.settings.botLevel].desc:"")+
-       '等房主完成設定進入準備步驟。</p>';
+       '等房主完成設定進入準備步驟。</p>'+setupTableHtml(v.settings.playerCount);
     }
   }else{
     var me=v.players.filter(function(p){return p.seatId===v.mySeatId;})[0];
@@ -2000,7 +2141,7 @@ function renderGame(){
       title="你的回合・打出第一位被害者";
       instr="你持有與第一位被害者相同的家人卡，必須先打出它執行效果。點該卡再按「打出」。";
     }else if(ti.double&&ti.playCount===0){
-      title="你的回合・家庭醫生的指示";
+      title="你的回合・醫生的指示";
       instr="本回合必須打出2張牌：先打1張執行能力，再打1張白打。點手牌再按「打出」。";
     }else if(ti.double){
       title="你的回合・再打1張（白打）";
@@ -2018,7 +2159,7 @@ function renderGame(){
         (!sc.cond||v.myHand.length<=sc.cond||(ti.double&&(ti.playCount>=1||!anyPlayable)));
       controls+='<button type="button" class="btn primary" '+(canPlay?"":"disabled")+
         ' onclick="uiPlay()"><span class="act-ic">出</span><span>打出「'+esc(cardName(sel.type))+'」<small>執行這張牌的效果</small></span></button>'+
-        '<span class="small muted">'+esc(sc.desc)+
+        '<span class="small muted">'+esc(fullDesc(sc))+
         (canPlay?"":"（手牌 "+v.myHand.length+" 張，未滿足手牌≤"+sc.cond+"，現在不能打出）")+'</span>';
     }
     if(!ti.forcedUid&&!ti.double){
@@ -2115,19 +2256,20 @@ function renderGame(){
    '<section class="card"><h2>我的空白筆記</h2>'+
    '<textarea class="freenote" id="freeNote" placeholder="自己打字記錄：誰嫌疑最大、誰看過什麼牌、交換過什麼…只有你看得到，下一局自動清除。" '+
    'oninput="client.ui.freeNote=this.value">'+esc(client.ui.freeNote)+'</textarea></section>';
-  /* 人物提示表＋嫌疑排除 */
+  /* 人物提示表＋嫌疑排除（真牌面，點牌看技能） */
   html+='<section class="card"><h2>人物提示表・嫌疑排除</h2>'+
    '<h3 style="margin-top:6px">家人（犯人在其中，兩張都打出＝被害者排除）</h3><div class="hint-grid">'+
    FAMILY.map(function(c){
      var st=familyStatus(v,c.type);
-     return '<div class="hint'+(st.out?" out":"")+'" onclick="uiCardInfo(\''+c.type+'\')" title="點看技能"><span class="st">'+st.label+'</span>'+
-       '<b>'+cardName(c.type)+'（'+genderTxt(c.gender)+'）</b><br>'+esc(c.desc)+'</div>';}).join("")+
-   '</div><h3 style="margin-top:14px">配角（各1張，⚡打出即被害者）</h3><div class="hint-grid">'+
+     return '<div class="hintcard'+(st.out?" out":"")+'"><span class="st">'+st.label+'</span>'+
+       cardHtml(c.type,{small:true,dead:st.out,onclick:"uiCardInfo('"+c.type+"')"})+'</div>';}).join("")+
+   '</div><h3 style="margin-top:14px">配角（各1張，閃電圖示打出即被害者）</h3><div class="hint-grid">'+
    SUPPORT.map(function(c){
      var played=v.played.filter(function(e){return e.type===c.type;})[0];
      var label=played?(played.victim?"被害者":"已打出"):"未出現";
-     return '<div class="hint'+(played&&played.victim?" out":"")+'" onclick="uiCardInfo(\''+c.type+'\')" title="點看技能"><span class="st">'+label+'</span>'+
-       '<b>'+c.name+'（'+genderTxt(c.gender)+(c.bolt?" ⚡":"")+'）</b><br>'+esc(c.desc)+'</div>';}).join("")+
+     return '<div class="hintcard'+(played&&played.victim?" out":"")+'"><span class="st">'+label+'</span>'+
+       cardHtml(c.type,{small:true,dead:!!(played&&played.victim),
+         onclick:"uiCardInfo('"+c.type+"')"})+'</div>';}).join("")+
    '</div></section>';
   if(v.myNotes.length)
     html+='<section class="card"><h2>你的私下紀錄（只有你看得到）</h2><div class="notes">'+
