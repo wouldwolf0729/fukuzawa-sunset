@@ -592,6 +592,108 @@ margin-right:8px;white-space:nowrap}
  .face-name{font-size:.92rem}
  .hintpanel .hint-grid{grid-template-columns:repeat(3,1fr)}
 }
+
+/* ===== 手機直式 BGA 式牌桌 =====
+   頂部薄玩家列 → 薄提示 → 中央出牌／嫌疑全寬 → 底部手牌與小藥丸行動
+   → 筆記／聊天。只改直式小螢幕；電腦版與橫式維持原三欄牌桌。 */
+@media(max-width:900px) and (orientation:portrait){
+ .wrap.ingame{display:flex;flex-direction:column}
+ .wrap.ingame>*{order:20;min-width:0}
+ .wrap.ingame>.statusbar{order:1}
+ .wrap.ingame>.last-action,.wrap.ingame>.recoverbar{order:2}
+ .wrap.ingame>.table{display:contents}
+ .wrap.ingame .t-players{order:3}
+ .wrap.ingame .t-center{order:4}
+ .wrap.ingame>.hintpanel{order:5}
+ .wrap.ingame>.handpanel{order:6}
+ .wrap.ingame>.accuse-panel{order:7}
+ .wrap.ingame .t-actions{order:8}
+ .wrap.ingame>.notepanel{order:9}
+ .wrap.ingame>.chatpanel{order:10}
+
+ /* 薄提示列 */
+ .statusbar{padding:6px 8px;margin-top:4px;border-radius:12px}
+ .statusbar .roomline{font-size:.62rem;gap:3px}
+ .statusbar .phase{font-size:.9rem}
+ .statusbar .instr{font-size:.68rem;line-height:1.38}
+ .last-action{padding:5px 8px;margin-top:5px;font-size:.68rem;line-height:1.4;border-radius:10px}
+
+ /* 頂部薄玩家列：所有玩家一排等寬，名字橫排 */
+ .t-players{display:flex;flex-wrap:nowrap;gap:4px;width:100%;margin-top:6px}
+ .t-players .prow{flex:1 1 0;min-width:0;margin:0;padding:5px 4px;
+  gap:2px 4px;border-radius:10px;align-content:flex-start}
+ .t-players .avatar{order:1;width:22px;height:22px;font-size:.72rem}
+ .t-players .pname{order:2;flex:1 1 calc(100% - 27px);min-width:0;
+  margin-top:0;font-size:.72rem;line-height:1.28}
+ .t-players .pill{order:3;font-size:.58rem;padding:1px 5px}
+ .t-players .pmeta{order:4;flex:1 1 100%;min-width:0;
+  font-size:.56rem;line-height:1.35}
+ .t-players .pmeta br,.t-players .conn,.t-players .backs,
+ .t-players .badge,.t-players .note{display:none!important}
+
+ /* 中央出牌全寬 */
+ .t-center{width:100%;margin-top:6px}
+ .bubble{padding:5px 8px;margin-bottom:5px;font-size:.7rem;line-height:1.4;border-radius:12px}
+ .centerpanel{padding:7px;border-radius:12px}
+ .centerpanel .table-center{gap:8px;flex-wrap:nowrap}
+ .centerpanel .center-slot{flex:0 1 34%;min-width:0}
+ .centerpanel .table-center .pcard{width:100%}
+ .centerpanel .table-center .pcard .face-top{min-height:78px}
+ .centerpanel .cardback{width:100%;height:86px}
+ .center-slot .cap{font-size:.68rem;margin-top:3px}
+ .centerpanel h2{font-size:.74rem;margin:7px 0 4px}
+ .centerpanel .zone{gap:4px}
+ .centerpanel .zone .pcard.small{width:calc(20% - 4px);min-width:0}
+ .centerpanel .zone .pcard.small .face-top{min-height:52px}
+
+ /* 嫌疑表全寬縮放：家人一排、配角一排，點牌看完整技能 */
+ .hintpanel{padding:7px;margin-top:6px;border-radius:12px}
+ .hintpanel h2{font-size:.86rem;margin-bottom:2px}
+ .hintpanel h3{font-size:.72rem;margin:6px 0 3px!important}
+ .hintpanel .hint-grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin-top:3px}
+ .hintpanel .hint-grid+h3+.hint-grid{grid-template-columns:repeat(10,minmax(0,1fr))}
+ .hintpanel .hintcard{min-width:0}
+ .hintpanel .hintcard .st{font-size:.5rem;line-height:1.3;margin-bottom:2px;min-height:1.3em}
+ .hintpanel .hintcard .pcard.small{width:100%}
+ .hintpanel .pcard.small .face-top{min-height:40px}
+ .hintpanel .pcard.small .face-left{padding:2px 0 2px 2px}
+ .hintpanel .pcard.small .face-col{width:16px;gap:2px}
+ .hintpanel .pcard.small .badge-num{width:16px;height:16px;font-size:.66rem}
+ .hintpanel .pcard.small .badge-num svg{width:11px;height:11px}
+ .hintpanel .pcard.small .face-name{font-size:.72rem;margin-top:3px;padding:0 2px}
+
+ /* 底部手牌＋小藥丸行動 */
+ .handpanel{padding:7px;margin-top:6px;border-radius:12px}
+ .handpanel h2{font-size:.86rem;margin-bottom:4px}
+ .handpanel .hand{gap:5px}
+ .handpanel .hand .pcard .face-top{min-height:62px}
+ .handpanel .hand .pcard .face-effect{font-size:.5rem;line-height:1.38;padding:4px 5px 5px}
+ .handpanel .note,.handpanel .instr{font-size:.68rem;line-height:1.45;margin-top:5px}
+ .accuse-panel{padding:9px;margin-top:6px}
+ .t-actions{display:flex;flex-wrap:wrap;gap:5px;width:100%;margin-top:6px}
+ .t-actions .btn{order:1;flex:1 1 30%;width:auto;min-width:0;min-height:44px;
+  margin:0;padding:6px 7px;border-radius:999px;font-size:.74rem;line-height:1.3;gap:5px}
+ .t-actions .btn small{font-size:.56rem;line-height:1.35}
+ .t-actions .act-ic{width:22px;height:22px;border-radius:7px;font-size:.72rem}
+ .t-actions .small.muted{order:2;flex:1 1 100%;font-size:.64rem;line-height:1.45;padding:0 2px}
+ .t-actions .note{flex:1 1 100%;font-size:.68rem;line-height:1.45;margin:0}
+
+ /* 筆記與聊天在牌桌下方 */
+ .notepanel,.chatpanel{padding:10px;margin-top:8px}
+ .notepanel h2,.chatpanel h2{font-size:.9rem}
+}
+@media(max-width:360px) and (orientation:portrait){
+ .t-players{gap:3px}
+ .t-players .prow{padding:4px 3px}
+ .t-players .avatar{width:20px;height:20px;font-size:.66rem}
+ .t-players .pname{flex-basis:calc(100% - 24px);font-size:.66rem}
+ .t-players .pill{font-size:.54rem;padding:1px 4px}
+ .t-players .pmeta{font-size:.52rem}
+ .centerpanel .center-slot{flex-basis:36%}
+ .hintpanel .hint-grid{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .hintpanel .hint-grid+h3+.hint-grid{grid-template-columns:repeat(10,minmax(0,1fr))}
+ .t-actions .btn{font-size:.72rem;padding:6px}
+}
 </style>
 </head>
 <body>
