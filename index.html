@@ -471,6 +471,127 @@ margin-right:8px;white-space:nowrap}
 @media(max-width:560px){.last-action{padding:9px 12px}
  .last-action .la-label{display:block;margin:0 0 2px}
  .chatpanel .chatlog{max-height:190px}.chatrow{gap:7px}}
+
+/* ===== 手機直式：縮小版電腦牌桌（左玩家／中央出牌／右行動／底部手牌） =====
+   電腦版與橫式維持原樣；直式不再上下堆疊，改三欄同屏，卡片與字級等比縮小。 */
+@media(max-width:900px) and (orientation:portrait){
+ .wrap{padding:6px 6px 34px}
+ .topbar{padding:6px 8px 0;gap:5px}
+ .topbar button{min-height:30px;padding:3px 9px;font-size:.76rem;border-radius:8px}
+ /* 頂部精簡 */
+ .statusbar{gap:7px;padding:8px 9px;border-radius:14px;margin-top:5px}
+ .turnchip{padding:4px 7px;border-radius:10px}
+ .turnchip b{font-size:1.05rem}.turnchip span{font-size:.62rem;letter-spacing:.06em}
+ .statusbar .roomline{gap:4px;font-size:.66rem;line-height:1.4}
+ .statusbar .roomcode{font-size:.92rem;letter-spacing:.14em}
+ .statusbar .copybtn{min-height:24px;padding:1px 7px;font-size:.68rem}
+ .statusbar .phase{font-size:.94rem;margin-top:1px;line-height:1.3}
+ .statusbar .instr{font-size:.72rem;line-height:1.42;margin-top:1px}
+ .last-action{margin-top:6px;padding:6px 9px;font-size:.72rem;line-height:1.45;border-radius:12px}
+ .last-action .la-label{display:inline;margin:0 6px 0 0}
+ /* 三欄牌桌 */
+ .table{grid-template-columns:23% minmax(0,1fr) 26%;gap:6px;margin-top:8px;
+  grid-template-areas:"players center actions";align-items:start}
+ /* 左：窄玩家列，名字橫排 */
+ .t-players{display:block;min-width:0}
+ .t-players .prow{margin-bottom:5px;padding:5px;gap:3px 5px;border-radius:12px;
+  flex-wrap:wrap;align-items:center;min-width:0}
+ .t-players .avatar{width:24px;height:24px;font-size:.76rem;border-width:1.5px;order:1}
+ .t-players .pill{order:2;font-size:.64rem;padding:1px 6px;white-space:nowrap}
+ .t-players .grow{display:contents}
+ .t-players .pname{order:3;flex:1 1 100%;min-width:0;margin-top:1px;
+  font-size:.78rem;line-height:1.3;writing-mode:horizontal-tb;word-break:normal;overflow-wrap:break-word}
+ .t-players .pmeta{order:4;flex:1 1 100%;min-width:0;font-size:.62rem;line-height:1.42}
+ .t-players .badge{font-size:.6rem;padding:0 5px;white-space:normal}
+ .t-players .conn{font-size:.64rem}
+ .t-players .backs{display:none!important}
+ .t-players .badge:not(.warn){display:none}
+ .t-players .miniback{width:10px;height:14px}
+ .t-players .note{display:none}
+ /* 中央：訊息＋被害者／犯人＋出牌區，精簡卡 */
+ .bubble{padding:6px 8px;font-size:.73rem;line-height:1.45;border-radius:14px;margin-bottom:6px}
+ .centerpanel{padding:7px;border-radius:14px}
+ .centerpanel .table-center{gap:6px;flex-wrap:nowrap}
+ .centerpanel .center-slot{flex:1 1 0;min-width:0}
+ .centerpanel .table-center .pcard{width:100%}
+ .centerpanel .cardback{width:100%;height:74px;border-radius:10px}
+ .centerpanel .cardback:before{inset:6px;font-size:.8rem}
+ .center-slot .cap{font-size:.7rem;margin-top:4px;line-height:1.35}
+ .center-slot .sub{display:none}
+ .centerpanel h2{font-size:.75rem;margin:7px 0 4px;line-height:1.35}
+ .centerpanel .zone{gap:4px;min-height:22px}
+ .centerpanel .zone:empty:after{font-size:.68rem}
+ .centerpanel .zone .pcard.small{width:calc(33.333% - 3px);min-width:0}
+ /* 右：行動欄，大藥丸按鈕縮小版 */
+ .t-actions{display:block;min-width:0}
+ .t-actions .btn{width:100%;flex:none;margin-bottom:6px;min-height:44px;
+  padding:7px;border-radius:18px;font-size:.77rem;line-height:1.32;gap:5px}
+ .t-actions .btn small{font-size:.61rem;line-height:1.4}
+ .t-actions .act-ic{width:24px;height:24px;border-radius:8px;font-size:.78rem}
+ .t-actions .small.muted{display:block;font-size:.66rem;line-height:1.55;padding:0 2px 8px}
+ .t-actions .note{font-size:.7rem;line-height:1.55;margin-top:2px}
+ /* 精簡牌面（中央／出牌區／手牌／嫌疑表共用縮放） */
+ .pcard{padding:3px;border-radius:10px}
+ .face{border-radius:7px}
+ .face-top{min-height:66px}
+ .face-left{padding:4px 0 3px 4px}
+ .face-col{width:22px;gap:3px}
+ .badge-num{width:22px;height:22px;font-size:.92rem;border-width:1.5px}
+ .badge-num svg{width:15px;height:15px}
+ .face-title{display:none}
+ .face-name{font-size:1.05rem;margin-top:7px;padding:1px 3px}
+ .gender-chip{display:none}
+ .face-effect{font-size:.54rem;line-height:1.45;min-height:0;padding:5px 6px 6px}
+ .centerpanel .pcard .face-effect,.hintpanel .pcard .face-effect{display:none}
+ .face-effect .byline{font-size:.54rem}
+ .pcard.small .face-top{min-height:54px}
+ .pcard.small .face-col{width:19px}
+ .pcard.small .badge-num{width:19px;height:19px;font-size:.8rem}
+ .pcard.small .badge-num svg{width:13px;height:13px}
+ .pcard.small .face-name{margin-top:6px}
+ .pcard.small .face-name{font-size:.9rem}
+ .pcard.small .face-effect{font-size:.52rem;min-height:0;padding:4px 5px 5px}
+ .pcard.dead:after,.pcard.excluded:after{top:auto;bottom:5px;right:3px;font-size:.54rem;padding:0 4px}
+ /* 底部手牌：一排排開（像電腦版），等寬縮小不換行 */
+ .handpanel{margin-top:7px;padding:8px;border-radius:16px}
+ .handpanel h2{font-size:.92rem;margin-bottom:6px}
+ .handpanel .hand{flex-wrap:nowrap;gap:6px;justify-content:center}
+ .handpanel .hand .pcard{flex:1 1 0;min-width:0;width:auto;max-width:150px}
+ .handpanel .hand .pcard .face-top{min-height:66px}
+ .handpanel .hand .pcard .face-effect{font-size:.53rem;line-height:1.42}
+ .handpanel .hand .pcard .art{height:100%}
+ .handpanel .note,.handpanel .instr{font-size:.72rem;line-height:1.55}
+ /* 宣告犯人面板精簡 */
+ .accuse-panel{padding:11px}
+ .accuse-panel .fam-grid{gap:6px}
+ .accuse-panel .fam-grid .btn{flex:1 1 44%;min-width:0;padding:8px 6px;font-size:.8rem;min-height:42px}
+ /* 嫌疑表：四欄精簡卡，排在手牌下方；筆記／聊天再下方 */
+ .wrap.ingame{display:flex;flex-direction:column}
+ .wrap.ingame>*{order:9;min-width:0}
+ .wrap.ingame>.statusbar{order:1}
+ .wrap.ingame>.last-action{order:2}
+ .wrap.ingame>.recoverbar{order:2}
+ .wrap.ingame>.table{order:3}
+ .wrap.ingame>.accuse-panel{order:4}
+ .wrap.ingame>.handpanel{order:5}
+ .wrap.ingame>.hintpanel{order:6}
+ .wrap.ingame>.notepanel{order:7}
+ .wrap.ingame>.chatpanel{order:8}
+ .hintpanel,.notepanel,.chatpanel{padding:11px;margin-top:10px}
+ .hintpanel h2,.notepanel h2,.chatpanel h2{font-size:.95rem}
+ .hintpanel h3{font-size:.82rem}
+ .hintpanel .hint-grid{grid-template-columns:repeat(4,1fr);gap:5px;margin-top:7px}
+ .hintpanel .hintcard .st{font-size:.6rem;margin-bottom:3px;line-height:1.4}
+ .hintpanel .hintcard .pcard.small{width:100%}
+ .freenote{min-height:84px}
+}
+@media(max-width:360px) and (orientation:portrait){
+ .table{grid-template-columns:22% minmax(0,1fr) 25%;gap:5px}
+ .t-players .pill{font-size:.58rem;padding:1px 4px}
+ .t-actions .btn{font-size:.74rem;padding:7px 6px}
+ .face-name{font-size:.92rem}
+ .hintpanel .hint-grid{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 </head>
 <body>
@@ -2028,7 +2149,7 @@ function render(){
   if(phaseNow==="home"||phaseNow==="lobby")client.ui.freeNote="";
   else if(client.ui.notePhase!=="play"&&client.ui.notePhase!=="over")client.ui.freeNote="";
   client.ui.notePhase=phaseNow;
-  app.className="wrap"+((client.mode&&client.view)?" room":"");
+  app.className="wrap"+((client.mode&&client.view)?" room":"")+((client.mode&&client.view&&(client.view.phase==="play"||client.view.phase==="over"))?" ingame":"");
   if(!client.mode||!client.view){app.innerHTML=renderHome();}
   else if(client.view.phase==="lobby"){app.innerHTML=renderLobby();}
   else{app.innerHTML=renderGame();}
@@ -2311,7 +2432,7 @@ function renderGame(){
   }
   var accuseHtml="";
   if(client.ui.accuseOpen&&myTurn){
-    accuseHtml='<section class="card"><h2>宣告犯人</h2>'+
+    accuseHtml='<section class="card accuse-panel"><h2>宣告犯人</h2>'+
      '<p class="instr">選一名家人宣告。猜對立即獲勝；猜錯你將被淘汰，全部手牌交給右邊存活玩家。</p>'+
      '<div class="fam-grid">'+FAMILY.map(function(c){
        var st=familyStatus(v,c.type);
@@ -2387,12 +2508,12 @@ function renderGame(){
    '<div class="table">'+playersHtml+centerHtml+
    '<aside class="t-actions">'+(controls||'<p class="note">等待其他玩家行動…</p>')+'</aside></div>'+
    accuseHtml+handHtml+
-   '<section class="card"><h2>我的空白筆記</h2>'+
+   '<section class="card notepanel"><h2>我的空白筆記</h2>'+
    '<textarea class="freenote" id="freeNote" placeholder="自己打字記錄：誰嫌疑最大、誰看過什麼牌、交換過什麼…只有你看得到，下一局自動清除。" '+
    'oninput="client.ui.freeNote=this.value">'+esc(client.ui.freeNote)+'</textarea></section>'+
    chatHtml();
   /* 人物提示表＋嫌疑排除（真牌面，點牌看技能） */
-  html+='<section class="card"><h2>人物提示表・嫌疑排除</h2>'+
+  html+='<section class="card hintpanel"><h2>人物提示表・嫌疑排除</h2>'+
    '<h3 style="margin-top:6px">家人（犯人在其中，兩張都打出＝被害者排除）</h3><div class="hint-grid">'+
    FAMILY.map(function(c){
      var st=familyStatus(v,c.type);
