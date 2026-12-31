@@ -751,7 +751,17 @@ margin-right:8px;white-space:nowrap}
 html.cover-reduce-motion *,html.cover-reduce-motion *::before,html.cover-reduce-motion *::after{
  animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
 @media(max-width:480px){#coverHero .cover-icon{width:48px;height:48px;font-size:22px}#coverHero h1.cover-title{margin-top:58px}}
-</style></head>
+</style><style id="cover-fix-v2">
+/* cover-fix-v2: static topbar (~46px) sits above the hero, so a 100dvh hero
+   pushed the join button below the first screen. Hero = viewport minus topbar. */
+#coverHero{min-height:calc(100dvh - 48px)!important;box-sizing:border-box!important}
+#coverHero .cover-spacer{min-height:24px!important}
+@media(max-height:760px){
+ #coverHero h1.cover-title{margin-top:40px!important;font-size:clamp(42px,10vw,72px)!important}
+ #coverHero .cover-big{padding:13px 20px!important}
+}
+</style>
+</head>
 <body>
 <div class="topbar"><button type="button" id="themeBtn" onclick="uiToggleTheme()" aria-label="切換淺色或深色主題">深色主題</button><span id="topActions" style="display:contents"></span></div>
 <div class="wrap" id="app"></div>
